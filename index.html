@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio de Proyectos</title>
+    <style>
+        /* Estilos Base Terminados en un solo archivo para facilidad */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #fff;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contenedor de la captura de pantalla */
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .tags {
+            margin-bottom: 0.8rem;
+        }
+
+        .tag {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .card-content p {
+            color: #4b5563;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            flex: 1;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mi Portafolio de Ingeniería & Desarrollo</h1>
+        <p>Una muestra visual de mis proyectos, arquitecturas y soluciones tecnológicas</p>
+    </header>
+
+    <div class="container">
+        <main class="portfolio-grid">
+
+            <article class="project-card">
+                <div class="card-image-wrapper">
+                    <img src="assets/proyectos/proyecto-web/pestana-dashboard.png" alt="Captura de Pantalla del Dashboard">
+                </div>
+                <div class="card-content">
+                    <div class="tags">
+                        <span class="tag">Full-Stack</span>
+                        <span class="tag">React</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                    <h3>Sistema de Gestión e Interfaz Dinámica</h3>
+                    <p>Aplicación web completa con vistas de administración, control de sesiones y paneles interactivos de analítica en tiempo real.</p>
+                    <div class="card-links">
+                        <a href="https://github.com/tu-usuario/tu-repositorio" class="btn btn-secondary" target="_blank">Código fuente</a>
+                        <a href="#" class="btn btn-primary">Ver más capturas</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="card-image-wrapper">
+                    <img src="assets/proyectos/vision-artificial/demo-gestos.gif" alt="Demostración de Reconocimiento">
+                </div>
+                <div class="card-content">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">AI</span>
+                    </div>
+                    <h3>Reconocimiento de Patrones y Visión por Computadora</h3>
+                    <p>Módulo de software diseñado para procesar señales de video mediante webcam, sustituyendo interfaces físicas por interacciones basadas en gestos.</p>
+                    <div class="card-links">
+                        <a href="#" class="btn btn-secondary" target="_blank">Repositorio</a>
+                        <a href="#" class="btn btn-primary">Ver Documentación</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="card-image-wrapper">
+                    <img src="assets/proyectos/bot-trading/arquitectura.png" alt="Diagrama de Arquitectura">
+                </div>
+                <div class="card-content">
+                    <div class="tags">
+                        <span class="tag">Backend</span>
+                        <span class="tag">FinTech</span>
+                        <span class="tag">Gymnasium</span>
+                    </div>
+                    <h3>Motor de Simulación y Backtesting Automatizado</h3>
+                    <p>Sistema algorítmico diseñado para simular entornos de mercado, optimizar estrategias mediante datos históricos y evaluar arquitecturas distribuidas.</p>
+                    <div class="card-links">
+                        <a href="#" class="btn btn-secondary" target="_blank">Código</a>
+                        <a href="#" class="btn btn-primary">Métricas de Rendimiento</a>
+                    </div>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+</body>
+</html>
