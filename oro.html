@@ -88,7 +88,103 @@
             </div>
         </section>
 
+
+
+        <!-- ==========================================
+        SECCIÓN DE GALERÍA (Miniaturas)
+        ========================================== -->
+        <section class="section" id="galeria-pdi-lab">
+            <h2>Galería del Sistema en Acción</h2>
+            <p>Haz clic en cualquier imagen para expandirla.</p>
+
+            <div class="gallery-grid">
+                <!-- Reemplaza los src con las rutas de tus capturas -->
+                <img src="assets/proyectos/oro/bactester_grafica.png" alt="Gráfica de resultados ultimas 50000 velas de 15M" class="gallery-thumb"
+                    onclick="openLightbox(0)">
+                <img src="assets/proyectos/oro/backtester_metrico.png" alt="Métricas conseguidas de las ultimas 50000 velas" class="gallery-thumb"
+                    onclick="openLightbox(1)">
+                <img src="assets/proyectos/oro/walk-forward_grafica.png" alt="Gráfica de resultados ultimas 50000 velas de 15M" class="gallery-thumb"
+                    onclick="openLightbox(2)">
+                <img src="assets/proyectos/oro/walk-forward_metrica.png" alt="Métricas conseguidas de las últimas 5000 velas de 15M" class="gallery-thumb"
+                    onclick="openLightbox(3)">
+            </div>
+        </section>
+
+        <!-- ==========================================
+        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
+        ========================================== -->
+        <div id="lightbox-modal" class="lightbox">
+            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="Imagen expandida">
+                <div id="lightbox-caption"></div>
+            </div>
+
+            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        </div>
+
     </div>
 
+
+
+    
+    <script>
+        let currentIndex = 0;
+        const thumbnails = document.querySelectorAll('.gallery-thumb');
+        const lightbox = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        // Abre el modal en la imagen seleccionada
+        function openLightbox(index) {
+            currentIndex = index;
+            lightbox.style.display = 'flex';
+            updateLightboxContent();
+        }
+
+        // Cierra el modal
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Cambia a la imagen anterior o siguiente
+        function changeImage(step) {
+            currentIndex += step;
+
+            // Ciclo infinito (si llega al final, vuelve al inicio)
+            if (currentIndex >= thumbnails.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = thumbnails.length - 1;
+            }
+            updateLightboxContent();
+        }
+
+        // Actualiza la imagen y el texto en el modal
+        function updateLightboxContent() {
+            lightboxImg.src = thumbnails[currentIndex].src;
+            lightboxCaption.innerText = thumbnails[currentIndex].alt;
+        }
+
+        // Cierra el modal si se hace clic fuera de la imagen
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Soporte para usar las flechas del teclado
+        document.addEventListener('keydown', function (e) {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'ArrowRight') changeImage(1);
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+    </script>
+
 </body>
+
 </html>

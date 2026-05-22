@@ -41,8 +41,8 @@
             
             <div class="image-showcase">
                 <!-- Reemplaza el src con tu imagen real -->
-                <img src="assets/proyectos/wepay/diagrama-arquitectura.png" alt="Diagrama de Arquitectura de WePay">
-                <div class="image-caption">Figura 1: Topología de red y flujo de datos a través del API Gateway.</div>
+                <img src="assets/proyectos/wepay/cuenta.png" alt="Diagrama de Arquitectura de WePay">
+                <!-- <div class="image-caption">Figura 1: Topología de red y flujo de datos a través del API Gateway.</div> -->
             </div>
         </section>
 
@@ -53,23 +53,121 @@
             
             <p>El problema radicaba en cómo el Gateway manejaba y delegaba la validación de la sesión para protocolos no HTTP. La solución consistió en refactorizar la capa de autenticación:</p>
             
-            <div class="code-block">
+            <!-- <div class="code-block">
                 // Implementación de capa de validación para protocolos WS
                 - Intercepción del Handshake Upgrade en el Gateway
                 - Deserialización de sesión asíncrona
                 - Proxy reverso específico para canales WS
-            </div>
+            </div> -->
 
             <p>Al reestructurar el manejo de la sesión directamente en el punto de entrada (Gateway) antes de establecer el túnel TCP del WebSocket, se logró una conexión en tiempo real, segura y sin interrupciones por rechazos de autorización.</p>
             
             <div class="image-showcase">
                 <!-- Reemplaza el src con tu imagen real -->
-                <img src="assets/proyectos/wepay/dashboard-websockets.png" alt="Dashboard con WebSockets en vivo">
+                <img src="assets/proyectos/wepay/dividir_cuenta.png" alt="Dashboard con WebSockets en vivo">
                 <div class="image-caption">Figura 2: Dashboard financiero recibiendo actualizaciones vía WebSockets.</div>
             </div>
         </section>
 
+        <!-- ==========================================
+        SECCIÓN DE GALERÍA (Miniaturas)
+        ========================================== -->
+        <section class="section" id="galeria-pdi-lab">
+            <h2>Galería del Sistema en Acción</h2>
+            <p>Haz clic en cualquier imagen para expandirla.</p>
+
+            <div class="gallery-grid">
+                <!-- Reemplaza los src con las rutas de tus capturas -->
+                <img src="assets/proyectos/wepay/admin0.png" alt="Vista del Dashboard" class="gallery-thumb"
+                    onclick="openLightbox(0)">
+                <img src="assets/proyectos/wepay/admin1.png" alt="Vista de un restaurante especifico" class="gallery-thumb"
+                    onclick="openLightbox(1)">
+                <img src="assets/proyectos/wepay/admin2.png" alt="Ventana para agregar platillos a restaurantes" class="gallery-thumb"
+                    onclick="openLightbox(2)">
+                <img src="assets/proyectos/wepay/QRcode.png" alt="Código QR para invitar a tus amigos" class="gallery-thumb"
+                    onclick="openLightbox(3)">
+                <img src="assets/proyectos/wepay/cuenta.png" alt="Cuenta de la mesa" class="gallery-thumb"
+                    onclick="openLightbox(4)">
+                <img src="assets/proyectos/wepay/dividir_cuenta.png" alt="División de la cuenta" class="gallery-thumb"
+                    onclick="openLightbox(4)">
+            </div>
+        </section>
+
+        <!-- ==========================================
+        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
+        ========================================== -->
+        <div id="lightbox-modal" class="lightbox">
+            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="Imagen expandida">
+                <div id="lightbox-caption"></div>
+            </div>
+
+            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        </div>
+
     </div>
 
+
+
+    
+    <script>
+        let currentIndex = 0;
+        const thumbnails = document.querySelectorAll('.gallery-thumb');
+        const lightbox = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        // Abre el modal en la imagen seleccionada
+        function openLightbox(index) {
+            currentIndex = index;
+            lightbox.style.display = 'flex';
+            updateLightboxContent();
+        }
+
+        // Cierra el modal
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Cambia a la imagen anterior o siguiente
+        function changeImage(step) {
+            currentIndex += step;
+
+            // Ciclo infinito (si llega al final, vuelve al inicio)
+            if (currentIndex >= thumbnails.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = thumbnails.length - 1;
+            }
+            updateLightboxContent();
+        }
+
+        // Actualiza la imagen y el texto en el modal
+        function updateLightboxContent() {
+            lightboxImg.src = thumbnails[currentIndex].src;
+            lightboxCaption.innerText = thumbnails[currentIndex].alt;
+        }
+
+        // Cierra el modal si se hace clic fuera de la imagen
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Soporte para usar las flechas del teclado
+        document.addEventListener('keydown', function (e) {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'ArrowRight') changeImage(1);
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+    </script>
+
 </body>
+
 </html>
