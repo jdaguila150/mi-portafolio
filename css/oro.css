@@ -1,0 +1,194 @@
+
+        /* Variables y Estilos Base - Paleta "FinTech Gold" */
+        :root {
+            --onyx-bg: #09090b;
+            --onyx-card: #18181b;
+            --oro-main: #fbbf24;
+            --oro-hover: #f59e0b;
+            --oro-light: #fef3c7;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--onyx-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* Navegación */
+        nav {
+            padding: 1.5rem 2rem;
+            background-color: rgba(9, 9, 11, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-link {
+            color: var(--oro-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--oro-hover);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Cabecera del Proyecto */
+        header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fcd34d, var(--oro-main), #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Secciones del Reporte */
+        .section {
+            background-color: var(--onyx-card);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .section h2 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section h2::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1.5em;
+            background-color: var(--oro-main);
+            border-radius: 2px;
+        }
+
+        .section p {
+            margin-bottom: 1.5rem;
+            color: #d4d4d8;
+        }
+
+        /* Galería de Capturas / Diagramas */
+        .image-showcase {
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #000;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-showcase img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            background-color: #121214;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Etiquetas de Tecnología */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background-color: rgba(251, 191, 36, 0.1);
+            color: var(--oro-main);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        /* Código / Terminal simulada */
+        .code-block {
+            background-color: #050505;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #fef08a;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            border: 1px solid #27272a;
+        }
+
+        /* Métricas de Trading */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background-color: #09090b;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--oro-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }

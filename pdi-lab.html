@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDI Lab - Reporte Técnico | Mi Portafolio</title>
+    <link rel="stylesheet" href="css/pdi-lab.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="back-link">
+            ← Volver al Portafolio
+        </a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>PDI Lab</h1>
+            <p class="subtitle">Entorno de escritorio profesional para la manipulación matricial, inyección/mitigación
+                de ruido y análisis espacial de imágenes digitales.</p>
+        </header>
+
+        <section class="section">
+            <h2>Estructura del Sistema</h2>
+            <p>PDI Lab es un software científico desarrollado para aplicar transformaciones de bajo nivel a señales
+                bidimensionales (imágenes). A diferencia de herramientas de edición genéricas, esta plataforma se enfoca
+                en el control matemático exacto de las matrices de píxeles y en la visualización detallada de
+                histogramas y componentes del canal de datos.</p>
+
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">PyQt6 (GUI)</span>
+                <span class="tech-tag">OpenCV</span>
+                <span class="tech-tag">NumPy Matrices</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Core de la Aplicación e Interfaz Gráfica</h2>
+            <p>La arquitectura del entorno fue construida sobre <strong>PyQt6</strong>, garantizando un rendimiento de
+                escritorio nativo con una renderización de baja latencia para el canvas de imágenes. </p>
+            <p>Uno de los retos de diseño de software fue proveer una experiencia de usuario no destructiva. Para
+                resolver esto, se integró un robusto sistema de <strong>Deshacer / Rehacer (Undo / Redo)</strong> basado
+                en una estructura de pilas de estados asíncronas, lo que permite al usuario navegar libremente a través
+                de la línea de tiempo de filtros aplicados sin corromper la matriz de origen.</p>
+
+            <div class="image-showcase">
+                <img src="assets/proyectos/pdi-lab/interfaz.png" alt="Interfaz Gráfica de PDI Lab">
+                <div class="image-caption">Workspace del laboratorio con panel lateral de herramientas de filtrado e
+                    histograma dinámico.</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Procesamiento Avanzado: Ruido y Detección de Bordes</h2>
+            <p>El software cuenta con un pipeline de experimentación matemática dividido en tres áreas críticas:</p>
+
+            <ul>
+                <li><strong>Modelado e Inyección de Ruido:</strong> Algoritmos analíticos para simular degradación
+                    física en capturas mediante ruido Gaussiano y ruido impulsivo (Sal y Pimienta).</li>
+                <li><strong>Filtros de Mitigación:</strong> Implementación de kernels espaciales (filtros de media,
+                    mediana y campanas gaussianas) diseñados para restaurar la señal matemática reduciendo la
+                    distorsión.</li>
+                <li><strong>Filtros Convolucionales de Bordes:</strong> Operadores diferenciales de primer y segundo
+                    orden incluyendo <em>Sobel</em>, <em>Prewitt</em> y el algoritmo adaptativo de <em>Canny</em> para
+                    aislamiento de contornos.</li>
+            </ul>
+
+            <div class="code-block">
+                # Ejemplo de pipeline analítico ejecutado por el Core:
+                [Imagen Base] -> [Inyección: Ruido Gaussiano] -> [Filtro Mediana 5x5] -> [Operador Canny]
+            </div>
+
+            <div class="image-showcase">
+                <img src="assets/proyectos/pdi-lab/ruido_sal_y_pimienta.png" alt="Comparativa de Procesamiento Digital">
+                <div class="image-caption">Visualización de un mapa de color y posterior agregación de ruido tipo "Sal y
+                    Pimienta".</div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+        SECCIÓN DE GALERÍA (Miniaturas)
+        ========================================== -->
+        <section class="section" id="galeria-pdi-lab">
+            <h2>Galería del Sistema en Acción</h2>
+            <p>Haz clic en cualquier imagen para expandirla.</p>
+
+            <div class="gallery-grid">
+                <!-- Reemplaza los src con las rutas de tus capturas -->
+                <img src="assets/proyectos/sistema-1.png" alt="Vista del Dashboard" class="gallery-thumb"
+                    onclick="openLightbox(0)">
+                <img src="assets/proyectos/sistema-2.png" alt="Consola y Logs" class="gallery-thumb"
+                    onclick="openLightbox(1)">
+                <img src="assets/proyectos/sistema-3.png" alt="Arquitectura" class="gallery-thumb"
+                    onclick="openLightbox(2)">
+                <img src="assets/proyectos/sistema-4.png" alt="Base de Datos" class="gallery-thumb"
+                    onclick="openLightbox(3)">
+            </div>
+        </section>
+
+        <!-- ==========================================
+        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
+        ========================================== -->
+        <div id="lightbox-modal" class="lightbox">
+            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="Imagen expandida">
+                <div id="lightbox-caption"></div>
+            </div>
+
+            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        </div>
+
+    </div>
+
+
+
+    
+    <script>
+        let currentIndex = 0;
+        const thumbnails = document.querySelectorAll('.gallery-thumb');
+        const lightbox = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        // Abre el modal en la imagen seleccionada
+        function openLightbox(index) {
+            currentIndex = index;
+            lightbox.style.display = 'flex';
+            updateLightboxContent();
+        }
+
+        // Cierra el modal
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Cambia a la imagen anterior o siguiente
+        function changeImage(step) {
+            currentIndex += step;
+
+            // Ciclo infinito (si llega al final, vuelve al inicio)
+            if (currentIndex >= thumbnails.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = thumbnails.length - 1;
+            }
+            updateLightboxContent();
+        }
+
+        // Actualiza la imagen y el texto en el modal
+        function updateLightboxContent() {
+            lightboxImg.src = thumbnails[currentIndex].src;
+            lightboxCaption.innerText = thumbnails[currentIndex].alt;
+        }
+
+        // Cierra el modal si se hace clic fuera de la imagen
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Soporte para usar las flechas del teclado
+        document.addEventListener('keydown', function (e) {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'ArrowRight') changeImage(1);
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

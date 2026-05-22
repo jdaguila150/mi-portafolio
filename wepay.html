@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WePay - Reporte Técnico | Mi Portafolio</title>
+    <link rel="stylesheet" href="css/wepay.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-link">
+            ← Volver al Portafolio
+        </a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>WePay</h1>
+            <p class="subtitle">Pasarela de pagos y servicios financieros basada en arquitectura de microservicios e interacciones en tiempo real.</p>
+        </header>
+
+        <!-- Sección 1: Visión General -->
+        <section class="section">
+            <h2>Visión General del Proyecto</h2>
+            <p>WePay es una solución FinTech robusta diseñada para gestionar transacciones y servicios financieros de manera segura y eficiente. El núcleo del proyecto reside en su arquitectura escalable, preparada para manejar flujos de datos asíncronos y mantener conexiones persistentes con los clientes.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag">Microservicios</span>
+                <span class="tech-tag">API Gateway</span>
+                <span class="tech-tag">WebSockets</span>
+                <span class="tech-tag">Gestión de Sesiones</span>
+            </div>
+        </section>
+
+        <!-- Sección 2: Arquitectura del Sistema -->
+        <section class="section">
+            <h2>Arquitectura y API Gateway</h2>
+            <p>Para evitar un acoplamiento fuerte y permitir escalar servicios de manera independiente, WePay implementa una arquitectura basada en microservicios. Todos los requerimientos del cliente pasan a través de un <strong>API Gateway</strong> unificado.</p>
+            <p>Este Gateway no solo actúa como un enrutador inverso, sino que centraliza la validación de tokens, el rate limiting y la gestión global de sesiones, asegurando que los servicios internos operen en un entorno protegido.</p>
+            
+            <div class="image-showcase">
+                <!-- Reemplaza el src con tu imagen real -->
+                <img src="assets/proyectos/wepay/diagrama-arquitectura.png" alt="Diagrama de Arquitectura de WePay">
+                <div class="image-caption">Figura 1: Topología de red y flujo de datos a través del API Gateway.</div>
+            </div>
+        </section>
+
+        <!-- Sección 3: El Reto Técnico -->
+        <section class="section">
+            <h2>Resolución de Desafíos: WebSockets y Sesiones</h2>
+            <p>Uno de los retos técnicos más complejos durante el desarrollo fue la implementación de comunicación bidireccional en tiempo real para notificaciones de pago. Al integrar WebSockets detrás del API Gateway, se presentaron persistentes <strong>errores HTTP 403 (Forbidden)</strong> durante el handshake inicial.</p>
+            
+            <p>El problema radicaba en cómo el Gateway manejaba y delegaba la validación de la sesión para protocolos no HTTP. La solución consistió en refactorizar la capa de autenticación:</p>
+            
+            <div class="code-block">
+                // Implementación de capa de validación para protocolos WS
+                - Intercepción del Handshake Upgrade en el Gateway
+                - Deserialización de sesión asíncrona
+                - Proxy reverso específico para canales WS
+            </div>
+
+            <p>Al reestructurar el manejo de la sesión directamente en el punto de entrada (Gateway) antes de establecer el túnel TCP del WebSocket, se logró una conexión en tiempo real, segura y sin interrupciones por rechazos de autorización.</p>
+            
+            <div class="image-showcase">
+                <!-- Reemplaza el src con tu imagen real -->
+                <img src="assets/proyectos/wepay/dashboard-websockets.png" alt="Dashboard con WebSockets en vivo">
+                <div class="image-caption">Figura 2: Dashboard financiero recibiendo actualizaciones vía WebSockets.</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

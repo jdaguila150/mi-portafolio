@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desire - Reporte Técnico | Mi Portafolio</title>
+    <link rel="stylesheet" href="css/desire.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-link">
+            ← Volver al Portafolio
+        </a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Desire</h1>
+            <p class="subtitle">Ecosistema inteligente para la generación automática de presentaciones y control interactivo mediante visión computacional y procesamiento de lenguaje natural.</p>
+        </header>
+
+        <!-- Sección 1: Visión General -->
+        <section class="section">
+            <h2>El Concepto del Proyecto</h2>
+            <p>Desire nace de la necesidad de modernizar la forma en que creamos y exponemos información. El sistema elimina dos grandes fricciones: el tiempo invertido en diseñar diapositivas desde cero y la dependencia de hardware externo (como los <em>clickers</em> o ratones) durante la exposición.</p>
+            
+            <p>Combina dos pipelines de Inteligencia Artificial avanzados: uno generativo para estructurar el contenido y uno de visión por computadora para la interacción humano-máquina.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag cyan">Python</span>
+                <span class="tech-tag cyan">OpenCV</span>
+                <span class="tech-tag cyan">MediaPipe</span>
+                <span class="tech-tag">IA Generativa</span>
+                <span class="tech-tag">NLP (Lenguaje Natural)</span>
+            </div>
+        </section>
+
+        <!-- Sección 2: Creación Automática mediante IA -->
+        <section class="section">
+            <h2>Pipeline 1: Generación de Presentaciones (NLP)</h2>
+            <p>El módulo de creación automática permite al usuario ingresar un <em>prompt</em> en lenguaje natural describiendo el tema de su exposición. Utilizando modelos de procesamiento de lenguaje, Desire interpreta la solicitud, investiga los puntos clave y estructura automáticamente una presentación lógica y coherente.</p>
+            
+            <div class="code-block">
+                // Flujo de Generación Automática:
+                1. Entrada de texto: "Haz una presentación sobre Computación Cuántica"
+                2. NLP Engine: Extracción de entidades y jerarquización de temas.
+                3. Renderizado: Creación automática de diapositivas con formato predefinido.
+            </div>
+
+            <div class="image-showcase">
+                <!-- Reemplaza con una captura de la interfaz donde se ingresa el texto o el resultado final -->
+                <img src="assets/proyectos/desire/pipeline_desire.png" alt="Interfaz de Generación por NLP">
+                <div class="image-caption">Módulo de generación de diapositivas a partir de instrucciones en lenguaje natural.</div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Control por Gestos -->
+        <section class="section">
+            <h2>Pipeline 2: Control por Visión Computacional</h2>
+            <p>Para la exposición, Desire reemplaza los dispositivos físicos utilizando la webcam del usuario. Implementando <strong>OpenCV</strong> para la captura de video y <strong>MediaPipe</strong> para el tracking esquelético de las manos, el sistema mapea gestos físicos a comandos del teclado virtual.</p>
+            
+            <p>El algoritmo calcula la posición relativa de los <em>landmarks</em> de los dedos en tiempo real. Por ejemplo, un deslizamiento de la mano hacia la derecha se traduce instantáneamente en una señal de "Siguiente Diapositiva", logrando una interacción fluida y sin latencia perceptible.</p>
+            
+            <div class="image-showcase">
+                <!-- IDEAL: Pon aquí un GIF de ti moviendo la mano y la diapositiva cambiando -->
+                <img src="assets/proyectos/desire/gestos_navegacion.png" alt="Demostración de Reconocimiento de Gestos">
+                <div class="image-caption">Tracking esquelético en tiempo real mapeando gestos de la mano a comandos de presentación.</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

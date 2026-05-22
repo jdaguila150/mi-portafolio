@@ -1,0 +1,281 @@
+
+        /* Variables y Estilos Base - Paleta "Scientific Lab" */
+        :root {
+            --slate-bg: #0b0f19;
+            --slate-card: #161e2e;
+            --lab-green: #10b981;
+            --lab-green-hover: #059669;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #243242;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--slate-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* Navegación */
+        nav {
+            padding: 1.5rem 2rem;
+            background-color: rgba(11, 15, 25, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-link {
+            color: var(--lab-green);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--lab-green-hover);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Cabecera del Proyecto */
+        header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #34d399, var(--lab-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Secciones del Reporte */
+        .section {
+            background-color: var(--slate-card);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section h2::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1.5em;
+            background-color: var(--lab-green);
+            border-radius: 2px;
+        }
+
+        .section p {
+            margin-bottom: 1.5rem;
+            color: #d1d5db;
+        }
+
+        .section ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .section li {
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+            color: #d1d5db;
+        }
+
+        .section li::before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: var(--lab-green);
+        }
+
+        /* Galería de Capturas / Diagramas */
+        .image-showcase {
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #090d16;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-showcase img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            background-color: #111a2e;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Etiquetas de Tecnología */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Código / Terminal simulada */
+        .code-block {
+            background-color: #070a12;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #a7f3d0;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+
+
+
+        /* Cuadrícula de miniaturas */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .gallery-thumb {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 1px solid #374151;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-thumb:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+        border-color: #10b981; /* Cambia al color de tu proyecto (ej. naranja, verde, etc) */
+    }
+
+    /* Estilos del Modal (Fondo oscuro) */
+    .lightbox {
+        display: none; /* Oculto por defecto */
+        position: fixed;
+        z-index: 999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85); /* Fondo oscuro semitransparente */
+        backdrop-filter: blur(5px);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox-content {
+        max-width: 80%;
+        max-height: 80vh;
+        position: relative;
+        text-align: center;
+    }
+
+    #lightbox-img {
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 8px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.5);
+        animation: zoomIn 0.3s ease;
+    }
+
+    #lightbox-caption {
+        color: #9ca3af;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+    }
+
+    /* Botones de navegación y cierre */
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        color: #fff;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .close-btn:hover { color: #f97316; }
+
+    .nav-btn {
+        background: rgba(255,255,255,0.1);
+        border: none;
+        color: white;
+        font-size: 30px;
+        padding: 15px 20px;
+        cursor: pointer;
+        border-radius: 50%;
+        position: absolute;
+        transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: rgba(255,255,255,0.3); }
+    .prev-btn { left: 5%; }
+    .next-btn { right: 5%; }
+
+    @keyframes zoomIn {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }

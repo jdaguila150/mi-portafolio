@@ -1,0 +1,163 @@
+/* Variables y Estilos Base - Paleta "WePay Orange" */
+:root {
+    --dark-bg: #111827;       /* Gris carbón muy oscuro para el fondo */
+    --dark-card: #1f2937;     /* Gris carbón para las tarjetas */
+    --wepay-orange: #f97316;  /* Naranja principal (cálido, no saturado) */
+    --wepay-orange-hover: #ea580c; /* Naranja ligeramente más oscuro para hovers */
+    --text-main: #f9fafb;     /* Texto principal casi blanco */
+    --text-muted: #9ca3af;    /* Texto secundario grisáceo */
+    --border-color: #374151;  /* Color sutil para los bordes */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+/* Navegación */
+nav {
+    padding: 1.5rem 2rem;
+    background-color: rgba(17, 24, 39, 0.9);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.back-link {
+    color: var(--wepay-orange);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--wepay-orange-hover);
+}
+
+/* Contenedor Principal */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Cabecera del Proyecto */
+header {
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    /* Gradiente de tonos naranjas y ámbar */
+    background: linear-gradient(to right, #fdba74, #f97316, #ea580c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Secciones del Reporte */
+.section {
+    background-color: var(--dark-card);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.section h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.section h2::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 1.5em;
+    background-color: var(--wepay-orange);
+    border-radius: 2px;
+}
+
+.section p {
+    margin-bottom: 1.5rem;
+    color: #d1d5db;
+}
+
+/* Galería de Capturas / Diagramas */
+.image-showcase {
+    margin: 2rem 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #030712;
+    border: 1px solid var(--border-color);
+}
+
+.image-showcase img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.image-caption {
+    background-color: #111827;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Etiquetas de Tecnología */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.tech-tag {
+    background-color: rgba(249, 115, 22, 0.1); /* Fondo naranja muy transparente */
+    color: #fdba74; /* Naranja claro para el texto */
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+/* Código / Terminal simulada */
+.code-block {
+    background-color: #030712;
+    padding: 1.5rem;
+    border-radius: 8px;
+    font-family: monospace;
+    color: #fed7aa; /* Naranja pálido estilo terminal */
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+}

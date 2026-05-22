@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORO (Cerebro v7) - Reporte Técnico | Mi Portafolio</title>
+    <link rel="stylesheet" href="css/oro.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-link">
+            ← Volver al Portafolio
+        </a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Sistema ORO (Cerebro v7)</h1>
+            <p class="subtitle">Motor de trading algorítmico y backtesting cuantitativo especializado en el mercado del Oro, impulsado por entornos de simulación Gymnasium.</p>
+        </header>
+
+        <!-- Sección 1: Visión General -->
+        <section class="section">
+            <h2>El Algoritmo y el Mercado</h2>
+            <p>El proyecto ORO es un sistema automatizado de tecnología financiera diseñado para analizar, evaluar y ejecutar estrategias de trading en mercados de alta volatilidad y liquidez, centrado específicamente en el Oro.</p>
+            <p>En su núcleo opera la arquitectura <strong>Cerebro v7</strong>, un motor lógico capaz de procesar años de datos históricos de velas japonesas (OHLCV) para identificar patrones de entrada y salida con una estricta gestión de riesgo paramétrica.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Gymnasium</span>
+                <span class="tech-tag">Algorithmic Trading</span>
+                <span class="tech-tag">Data Science</span>
+                <span class="tech-tag">Backtesting</span>
+            </div>
+        </section>
+
+        <!-- Sección 2: Simulación y Entrenamiento con Gymnasium -->
+        <section class="section">
+            <h2>Entornos de Simulación Avanzados</h2>
+            <p>Para garantizar que las estrategias de trading del Cerebro v7 sean robustas antes de arriesgar capital, el sistema integra <strong>Gymnasium</strong> de OpenAI. Esto permite encapsular la lógica del mercado en un entorno de simulación estándar (Environment).</p>
+            
+            <p>El algoritmo interactúa con series temporales financieras como si fuera un agente, lo que facilita no solo el <em>backtesting</em> tradicional, sino que sienta las bases estructurales para la optimización mediante algoritmos genéticos o aprendizaje por refuerzo continuo.</p>
+            
+            <div class="code-block">
+                # Inicialización del entorno de simulación del mercado
+                env = GoldMarketEnv(historical_data, window_size=60)
+                state = env.reset()
+                
+                # Ejecución de la estrategia Cerebro v7
+                while not done:
+                    action = cerebro_v7.predict(state)
+                    state, reward, done, info = env.step(action)
+            </div>
+
+            <div class="image-showcase">
+                <!-- Ideal: Gráfico de velas (candlesticks) con indicadores superpuestos o arquitectura del entorno -->
+                <img src="assets/proyectos/oro/bactester_grafica.png" alt="Gráfico de Análisis de Mercado">
+                <div class="image-caption">Visualización del procesamiento de datos históricos e indicadores técnicos calculados por Cerebro v7.</div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Resultados de Backtesting -->
+        <section class="section">
+            <h2>Métricas Cuantitativas y Backtesting</h2>
+            <p>El desempeño de un sistema algorítmico se mide por su capacidad de mantener una curva de capital (Equity Curve) estable controlando el riesgo de ruina. A través del procesamiento de la base de datos histórica, el Cerebro v7 arrojó métricas críticas para la toma de decisiones financieras.</p>
+            
+            <!-- Ejemplo de Métricas: Puedes ajustar los números a los reales de tu bot -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">Cerebro v7</div>
+                    <div class="metric-label">Motor Lógico</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">XAU/USD</div>
+                    <div class="metric-label">Activo Objetivo</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Histórico</div>
+                    <div class="metric-label">Dataset Procesado</div>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <!-- Ideal: Una captura de tu consola mostrando los logs de beneficios/pérdidas o la curva de equity (ganancias) generada -->
+                <img src="assets/proyectos/oro/walk-forward_grafica.png" alt="Curva de Capital y Resultados de Backtesting">
+                <div class="image-caption">Resultados de simulación: Crecimiento de capital vs. Drawdown máximo (riesgo) durante el periodo de prueba.</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
