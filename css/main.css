@@ -136,3 +136,58 @@ header p {
 .btn-secondary:hover {
     background-color: #e5e7eb;
 }
+
+
+/* Estilos para la cuadrícula de Badges */
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.badge-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.badge-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+    border-color: #2563eb; /* Azul de tu tema principal */
+}
+
+.badge-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.2rem;
+    flex-shrink: 0;
+}
+
+.badge-icon img {
+    max-width: 70%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+.badge-info h4 {
+    font-size: 1.05rem;
+    color: #1f2937;
+    margin-bottom: 0.2rem;
+}
+
+.badge-info p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0;
+}
