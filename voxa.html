@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOXA - Reporte Técnico | Mi Portafolio</title>
+    <link rel="stylesheet" href="css/voxa.css">
+
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-link">
+            ← Volver al Portafolio
+        </a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Plataforma VOXA</h1>
+            <p class="subtitle">Ecosistema web de escala empresarial con gestión de suscripciones para negocios y proveedores, impulsado por endpoints asíncronos y un diseño UI/UX responsivo.</p>
+        </header>
+
+        <!-- Sección 1: Visión General -->
+        <section class="section">
+            <h2>Arquitectura del Sistema B2B / B2C</h2>
+            <p>VOXA fue desarrollada para resolver la complejidad en la administración de roles y niveles de acceso comerciales. La plataforma orquesta diferentes flujos de experiencia de usuario basándose en los niveles de suscripción de los proveedores y las necesidades de los negocios registrados.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag">Full-Stack</span>
+                <span class="tech-tag violet">FastAPI</span>
+                <span class="tech-tag violet">Python</span>
+                <span class="tech-tag">UX/UI Responsivo</span>
+                <span class="tech-tag">Arquitectura SaaS</span>
+            </div>
+        </section>
+
+        <!-- Sección 2: Frontend y Responsividad -->
+        <section class="section">
+            <h2>Interfaz de Usuario Dinámica</h2>
+            <p>El reto principal en el frontend fue manejar una gran densidad de información sin comprometer la usabilidad. Para ello, se implementó un sistema de menús laterales (sidebar) responsivos y parámetros de <em>layout</em> dinámicos que se adaptan en tiempo real a la resolución del dispositivo y al rol de la cuenta activa.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Sidebar Menus Adaptativos</h3>
+                    <p>Navegación colapsable y paramétrica que rutea hacia los paneles de control específicos de cada tipo de cuenta.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Gestión de Suscripciones</h3>
+                    <p>Vistas renderizadas condicionalmente para mostrar privilegios, cuotas y características por tier de proveedor.</p>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <!-- Captura de la interfaz de VOXA (Ej. Panel de control o el sidebar responsivo) -->
+                <img src="assets/proyectos/voxa/principal_voxa.png" alt="Dashboard e Interfaz Responsiva de VOXA">
+                <div class="image-caption">Panel administrativo de VOXA mostrando la adaptación del sidebar y componentes modulares.</div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Backend Asíncrono con FastAPI -->
+        <section class="section">
+            <h2>Endpoints Asíncronos de Alto Rendimiento</h2>
+            <p>En el corazón de la plataforma se encuentra un backend robusto diseñado en Python. Para asegurar una carga rápida y el manejo concurrente de múltiples usuarios y proveedores, se sustituyó el modelo tradicional sincrónico por rutas <strong>asíncronas</strong> operadas mediante <strong>FastAPI</strong>.</p>
+            
+            <div class="code-block">
+                @app.get("/api/v1/vendors/{vendor_id}/subscription", response_model=SubscriptionTier)
+                async def get_vendor_tier(vendor_id: int, db: Session = Depends(get_db)):
+                    # Lógica asíncrona para resolución de tiers sin bloquear el event loop
+                    tier_data = await subscription_service.resolve_tier_access(vendor_id, db)
+                    return tier_data
+            </div>
+
+            <p>Este enfoque permite que validaciones pesadas (como la verificación de cuotas, accesos a base de datos y cruce de permisos de suscripción) se resuelvan de manera simultánea, entregando tiempos de respuesta ultrabajos a la interfaz web.</p>
+        </section>
+
+        <!-- ==========================================
+        SECCIÓN DE GALERÍA (Miniaturas)
+        ========================================== -->
+        <section class="section" id="galeria-voxa">
+            <h2>Galería del Sistema en Acción</h2>
+            <p>Haz clic en cualquier imagen para expandirla.</p>
+
+            <div class="gallery-grid">
+                <!-- Reemplaza los src con las rutas de tus capturas -->
+                <img src="assets/proyectos/voxa/conexion.png" alt="Conexiones entre empresas" class="gallery-thumb"
+                    onclick="openLightbox(0)">
+                <img src="assets/proyectos/voxa/nueva_publicacion.png" alt="Nueva publicación" class="gallery-thumb"
+                    onclick="openLightbox(1)">
+                <img src="assets/proyectos/voxa/publicaciones.png" alt="Publicaciones" class="gallery-thumb"
+                    onclick="openLightbox(2)">
+                <!-- <img src="assets/proyectos/sistema-4.png" alt="Base de Datos" class="gallery-thumb"
+                    onclick="openLightbox(3)"> -->
+            </div>
+        </section>
+
+        <!-- ==========================================
+        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
+        ========================================== -->
+        <div id="lightbox-modal" class="lightbox">
+            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="Imagen expandida">
+                <div id="lightbox-caption"></div>
+            </div>
+
+            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        </div>
+
+    </div>
+
+
+
+    
+    <script>
+        let currentIndex = 0;
+        const thumbnails = document.querySelectorAll('.gallery-thumb');
+        const lightbox = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        // Abre el modal en la imagen seleccionada
+        function openLightbox(index) {
+            currentIndex = index;
+            lightbox.style.display = 'flex';
+            updateLightboxContent();
+        }
+
+        // Cierra el modal
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Cambia a la imagen anterior o siguiente
+        function changeImage(step) {
+            currentIndex += step;
+
+            // Ciclo infinito (si llega al final, vuelve al inicio)
+            if (currentIndex >= thumbnails.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = thumbnails.length - 1;
+            }
+            updateLightboxContent();
+        }
+
+        // Actualiza la imagen y el texto en el modal
+        function updateLightboxContent() {
+            lightboxImg.src = thumbnails[currentIndex].src;
+            lightboxCaption.innerText = thumbnails[currentIndex].alt;
+        }
+
+        // Cierra el modal si se hace clic fuera de la imagen
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Soporte para usar las flechas del teclado
+        document.addEventListener('keydown', function (e) {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'ArrowRight') changeImage(1);
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
