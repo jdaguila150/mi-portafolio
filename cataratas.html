@@ -65,23 +65,32 @@
         </header>
 
         <section class="article-section">
-            <h2>El Problema y el Enfoque Clínico</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                Desarrollado en ESCOM – IPN, este proyecto busca apoyar el tamizaje temprano de cataratas en entornos sin conectividad a internet, ejecutando toda la inferencia de forma local en un teléfono Android (sin sustituir la valoración de un oftalmólogo).
+                Las cataratas son una de las principales causas de pérdida visual prevenible, especialmente en comunidades rurales o con acceso limitado a especialistas en oftalmología. Un sistema de tamizaje previo que dependa de servidores en la nube o conexión estable deja fuera precisamente a quienes más lo necesitan.
             </p>
             <p>
-                El primer reto fue garantizar la integridad del dataset: se detectaron y eliminaron <strong>118 duplicados exactos</strong> en entrenamiento (mediante SHA-256) y <strong>59 coincidencias por hash perceptual (dHash)</strong> en prueba, asegurando una validación cruzada estratificada de 5 folds sin fuga de datos.
+                Desarrollado en <strong>ESCOM – IPN</strong>, este proyecto ofrece una herramienta de <strong>triaje médico completamente offline</strong> capaz de ejecutarse en un smartphone Android en milisegundos, entregando además un mapa visual explicable (Grad-CAM) para respaldar la orientación clínica (sin sustituir nunca el diagnóstico de un oftalmólogo).
             </p>
         </section>
 
         <section class="article-section">
-            <h2>Pipeline de Preprocesamiento y Arquitecturas CNN</h2>
+            <h2>Higiene de Datos y Pipeline de Preprocesamiento</h2>
+            <p>
+                Antes de entrenar cualquier modelo, se auditó el dataset original para eliminar fugas de datos entre entrenamiento y prueba. Mediante hashes criptográficos (<strong>SHA-256</strong>) y hashes perceptuales (<strong>dHash</strong>), se depuraron <strong>118 duplicados exactos</strong> en entrenamiento y <strong>59 coincidencias perceptuales</strong> en el conjunto hold-out.
+            </p>
             <ul class="article-list">
-                <li><strong>Preprocesamiento Ocular:</strong> Extracción de región de interés (ROI) pupilar, mitigación de reflejos especulares, ecualización adaptativa CLAHE y normalización a <code>224×224×3</code>.</li>
-                <li><strong>Modelos Comparados:</strong> <code>EfficientNet-B0</code> (4.0M parámetros) frente a <code>MobileNetV3-Small</code> (927,585 parámetros) con Global Average Pooling y Dropout 0.3.</li>
-                <li><strong>Visión Explicable (Grad-CAM):</strong> Generación de mapas de calor superpuestos sobre el ojo para mostrar qué regiones guiaron la decisión del modelo.</li>
+                <li><strong>Recorte de ROI Pupilar:</strong> Aislamiento automático de la región ocular relevante para evitar que el modelo aprenda sesgos de iluminación o piel alrededor del ojo.</li>
+                <li><strong>Mitigación de Reflejos y CLAHE:</strong> Eliminación de brillos especulares y ecualización adaptativa de histograma para realzar opacidades en el cristalino, normalizando a <code>224×224×3</code>.</li>
+                <li><strong>Validación Cruzada 5-Fold:</strong> Evaluación estratificada por grupo para medir sensibilidad clínica (Recall) y AUC-ROC real.</li>
             </ul>
+        </section>
 
+        <section class="article-section">
+            <h2>Comparativa de Modelos, Grad-CAM y Exportación ONNX</h2>
+            <p>
+                Se evaluaron <code>EfficientNet-B0</code> (4.0M parámetros) y <code>MobileNetV3-Small</code> (927,585 parámetros) con Global Average Pooling y Dropout de 0.3. MobileNetV3-Small alcanzó un <code>AUC-ROC = 0.9845</code> en validación cruzada y <code>0.9878</code> en hold-out con menos de un cuarto del tamaño.
+            </p>
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-value">0.9878</div>
@@ -96,15 +105,8 @@
                     <div class="metric-label">Latencia Media CPU</div>
                 </div>
             </div>
-        </section>
-
-        <section class="article-section">
-            <h2>Exportación ONNX y Despliegue en Android</h2>
             <p>
-                Durante la exportación móvil se comparó cuantización INT8 post-entrenamiento contra FP32. Aunque INT8 reducía el peso a ~1.1 MB, degradaba las activaciones <code>HardSwish</code> de MobileNetV3 (bajando el AUC-ROC a 0.41–0.65).
-            </p>
-            <p>
-                Dado que el modelo <strong>FP32 ONNX</strong> pesa apenas <code>3.547 MB</code> y responde en <code>12.78 ms</code> (p95 de <code>21.44 ms</code>) manteniendo un <code>AUC-ROC = 0.9826</code>, se integró directamente en la app Kotlin con <code>onnxruntime-android</code> y en un servicio web FastAPI para pruebas rápidas desde navegador.
+                Al exportar a móvil se detectó que la cuantización INT8 post-entrenamiento degradaba las activaciones <code>HardSwish</code> de MobileNetV3 (cayendo el AUC-ROC a 0.41–0.65). Dado que el modelo <strong>FP32 ONNX</strong> ocupa solo <code>3.547 MB</code> y responde en <code>12.78 ms</code> (p95 de <code>21.44 ms</code>) manteniendo <code>AUC-ROC = 0.9826</code>, se integró directamente en Kotlin con <code>onnxruntime-android</code> y en un servicio web FastAPI para pruebas rápidas desde navegador.
             </p>
             <div class="code-block">python -m pytest -v
 python -m src.training.train_cv --epochs 8
@@ -112,11 +114,40 @@ python -m src.xai.gradcam
 python -m src.export.export_onnx</div>
         </section>
 
+        <section class="article-section" id="galeria-cataratas">
+            <h2>Galería del Sistema en Acción</h2>
+            <p class="muted">Haz clic en cualquier captura para abrir el visor ampliado.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/proyectos/redes_cataratas/gradcam_1.png" alt="Mapa de calor Grad-CAM sobre ojo evaluado" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 1: Mapa Grad-CAM ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/redes_cataratas/android_app.png" alt="App Android ejecutando inferencia ONNX offline" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 2: App Android Offline ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/redes_cataratas/roc_curve.png" alt="Curva ROC y métricas de validación 5-Fold" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 3: Curva ROC &amp; Métricas ]</span>
+                </div>
+            </div>
+        </section>
+
         <div class="story-nav-footer">
             <a href="desire.html" class="back-link">← Anterior: 01 · Desire</a>
             <a href="oro.html" class="back-link">Siguiente: 03 · ORO Trading Bot →</a>
         </div>
     </main>
+
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
+    </div>
 
     <footer class="site-footer">
         <div class="container footer-inner">

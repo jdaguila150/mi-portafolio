@@ -56,6 +56,7 @@
                     <span class="tag">React + Vite</span>
                     <span class="tag">Expo / React Native</span>
                     <span class="tag">Docker &amp; Caddy</span>
+                    <span class="tag">JWT</span>
                 </div>
                 <div class="article-actions">
                     <span class="private-badge">Repositorio privado · Demo bajo solicitud</span>
@@ -64,24 +65,61 @@
         </header>
 
         <section class="article-section">
-            <h2>Arquitectura Multi-Tenant y Despliegue</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                Digital Check-In permite a múltiples organizaciones gestionar registros de entrada y salida de colaboradores desde una misma infraestructura aislada por empresa (<em>multi-tenant</em>), con roles diferenciados para Root, Administradores y Empleados.
+                Muchas empresas y equipos distribuidos siguen registrando entradas y salidas en hojas de cálculo manuales o relojes checadores físicos costosos que no escalan cuando hay múltiples sucursales o personal en campo.
             </p>
-            <ul class="article-list">
-                <li><strong>Backend &amp; Seguridad:</strong> API REST en FastAPI + PostgreSQL con autenticación JWT y aislamiento estricto por organización.</li>
-                <li><strong>Web Admin &amp; Root Console:</strong> Panel construido en React + Vite servido detrás de Nginx para administrar empresas, usuarios y reportes.</li>
-                <li><strong>App Móvil:</strong> Cliente multiplataforma en Expo / React Native para que los colaboradores registren su asistencia desde el teléfono.</li>
-                <li><strong>Infraestructura Lista para Producción:</strong> Contenerización completa con Docker Compose, proxy inverso con Caddyfile y configuración para EC2 y AWS Amplify.</li>
-            </ul>
+            <p>
+                <strong>Digital Check-In</strong> centraliza el control de asistencia en una plataforma SaaS multi-tenant: cada empresa cuenta con su propio espacio aislado para administrar empleados, horarios y registros diarios desde la web, mientras los colaboradores marcan su asistencia desde su teléfono.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>Arquitectura Multi-Tenant y Despliegue</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Backend FastAPI &amp; PostgreSQL</h3>
+                    <p>API REST asíncrona con autenticación basada en JWT, roles diferenciados (Root, Admin, Empleado) y aislamiento estricto de datos por organización.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Web Admin &amp; Root Console</h3>
+                    <p>Interfaz construida en React + Vite servida con Nginx para gestionar altas de empresas, empleados, turnos y exportación de reportes.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>App Móvil en Expo</h3>
+                    <p>Cliente nativo en React Native (Expo) que permite a los colaboradores registrar entradas, pausas y salidas en segundos.</p>
+                </div>
+            </div>
+            <p>
+                Todo el ecosistema está empaquetado para levantarse con un solo comando mediante <strong>Docker Compose</strong>, incorporando un <code>Caddyfile</code> para HTTPS automático en servidor EC2 y configuración lista para AWS Amplify.
+            </p>
             <div class="code-block">checkpoint/
 ├── backend/                # FastAPI + PostgreSQL + JWT
 ├── web/                    # React + Vite + Nginx
 ├── mobile/                 # Expo / React Native
-├── tests/                  # Suite de pruebas automatizadas
-├── docker-compose.yml      # Entorno local y nube
+├── tests/                  # Pruebas automatizadas
+├── docker-compose.yml      # Entorno local y desarrollo
 ├── docker-compose.ec2.yml  # Despliegue productivo EC2
 └── Caddyfile               # HTTPS automático y reverse proxy</div>
+        </section>
+
+        <section class="article-section" id="galeria-checkpoint">
+            <h2>Galería del Sistema en Acción</h2>
+            <p class="muted">Haz clic en cualquier captura para abrir el visor ampliado.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/proyectos/checkpoint/web_admin.png" alt="Panel web administrativo multi-tenant" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 1: Web Admin ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/checkpoint/mobile_checkin.png" alt="App móvil de registro de asistencia" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 2: App Móvil Expo ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/checkpoint/root_console.png" alt="Consola Root para gestión de empresas" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 3: Consola Root ]</span>
+                </div>
+            </div>
         </section>
 
         <div class="story-nav-footer">
@@ -89,6 +127,16 @@
             <a href="myacademy.html" class="back-link">Siguiente: 07 · MyAcademy →</a>
         </div>
     </main>
+
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
+    </div>
 
     <footer class="site-footer">
         <div class="container footer-inner">

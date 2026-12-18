@@ -47,15 +47,16 @@
             <p class="article-kicker">04 · Predicción &amp; Movilidad Urbana</p>
             <h1>Ecobici Balance</h1>
             <p class="article-subtitle">
-                Sistema inteligente de predicción de demanda y balanceo de estaciones de bicicletas compartidas mediante LightGBM, motor de incentivos, dashboard administrativo y app móvil.
+                Sistema inteligente de predicción de demanda y balanceo de estaciones de bicicletas compartidas mediante LightGBM, motor de incentivos, dashboard administrativo y aplicación móvil.
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
                     <span class="tag">Python</span>
                     <span class="tag">LightGBM</span>
                     <span class="tag">FastAPI</span>
-                    <span class="tag">Admin Dashboard</span>
-                    <span class="tag">Mobile App</span>
+                    <span class="tag">SQLAlchemy</span>
+                    <span class="tag">Pytest</span>
+                    <span class="tag">Mobile &amp; Web</span>
                 </div>
                 <div class="article-actions">
                     <span class="private-badge">Repositorio privado · Demo bajo solicitud</span>
@@ -64,39 +65,62 @@
         </header>
 
         <section class="article-section">
-            <h2>El Reto del Balanceo en Movilidad Urbana</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                En sistemas de bicicletas públicas como Ecobici, las estaciones tienden a vaciarse o saturarse en horas pico según la zona y el flujo laboral. Mover unidades únicamente con camiones de redistribución es costoso y lento.
+                En los sistemas de bicicletas públicas como Ecobici en la Ciudad de México, el desequilibrio espacial es constante: durante la mañana las zonas residenciales se vacían mientras los corredores corporativos se saturan sin anclajes disponibles, y por la tarde ocurre exactamente lo inverso.
             </p>
             <p>
-                Ecobici Balance ataca el problema combinando predicción de capacidad con incentivos dinámicos para los propios usuarios, conectando un modelo de Machine Learning con un panel operativo y una aplicación móvil.
+                Mover bicicletas exclusivamente con camionetas de redistribución es costoso y lento frente a los picos de demanda. <strong>Ecobici Balance</strong> resuelve este cuello de botella combinando predicción de capacidad por estación con un sistema de incentivos dinámicos para que los propios ciclistas ayuden a reequilibrar la red.
             </p>
         </section>
 
         <section class="article-section">
-            <h2>Arquitectura del Sistema</h2>
+            <h2>Arquitectura del Sistema y Modelo Predictivo</h2>
+            <p>
+                El sistema conecta un modelo de Gradient Boosting entrenado sobre históricos de ocupación con un backend modular en FastAPI y dos clientes diferenciados (operación y usuario final):
+            </p>
             <div class="feature-grid">
                 <div class="feature-item">
                     <h3>Modelo Predictivo (LightGBM)</h3>
-                    <p>Modelo serializado (<code>lgbm_capacity_v1.pkl</code>) entrenado para anticipar niveles de ocupación y saturación por estación.</p>
+                    <p>Modelo serializado (<code>lgbm_capacity_v1.pkl</code>) que estima la ocupación futura de cada estación según horario, ubicación y tendencia reciente.</p>
                 </div>
                 <div class="feature-item">
                     <h3>Motor de Incentivos</h3>
-                    <p>Módulo <code>reward_calculator.py</code> que calcula recompensas para usuarios que devuelvan o retiren bicicletas en estaciones críticas.</p>
+                    <p>Servicio <code>reward_calculator.py</code> que asigna recompensas dinámicas cuando un usuario retira en estaciones saturadas o devuelve en estaciones vacías.</p>
                 </div>
                 <div class="feature-item">
-                    <h3>Backend &amp; Clientes</h3>
-                    <p>API modular con persistencia en base de datos, suite de pruebas con <code>pytest</code>, dashboard web de monitoreo y app móvil.</p>
+                    <h3>Backend FastAPI &amp; Clientes</h3>
+                    <p>API con SQLAlchemy 2.0 y Pydantic v2, pruebas automatizadas en <code>pytest</code>, un <code>admin-dashboard</code> web y una <code>mobile-app</code> para ciclistas.</p>
                 </div>
             </div>
             <div class="code-block">ecobici-balance/
 ├── backend/
 │   ├── app/ (api, core, models, schemas, services)
 │   ├── services/reward_calculator.py
-│   └── tests/
+│   ├── seed.py &amp; ecobici.db
+│   └── tests/ (pytest + httpx)
 ├── models/lgbm_capacity_v1.pkl
 ├── admin-dashboard/
 └── mobile-app/</div>
+        </section>
+
+        <section class="article-section" id="galeria-ecobici">
+            <h2>Galería del Sistema en Acción</h2>
+            <p class="muted">Haz clic en cualquier captura para abrir el visor ampliado.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/proyectos/ecobici-balance/dashboard.png" alt="Dashboard administrativo de estaciones y ocupación" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 1: Admin Dashboard ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/ecobici-balance/mobile.png" alt="App móvil mostrando estaciones con recompensa" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 2: App Móvil ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/ecobici-balance/prediccion.png" alt="Predicción de capacidad con LightGBM" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 3: Predicción LightGBM ]</span>
+                </div>
+            </div>
         </section>
 
         <div class="story-nav-footer">
@@ -104,6 +128,16 @@
             <a href="pdi-lab.html" class="back-link">Siguiente: 05 · PDI Lab →</a>
         </div>
     </main>
+
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
+    </div>
 
     <footer class="site-footer">
         <div class="container footer-inner">

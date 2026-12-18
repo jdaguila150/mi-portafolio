@@ -47,7 +47,7 @@
             <p class="article-kicker">07 · Gestión Multi-Sucursal &amp; Móvil</p>
             <h1>MyAcademy (Colmmena)</h1>
             <p class="article-subtitle">
-                Plataforma integral y modular para la gestión de academias de actividad motriz y bienestar, con soporte nativo multi-sucursal, white-label dinámico y app móvil en React Native.
+                Plataforma integral y modular para la gestión de academias de actividad motriz y bienestar, con soporte nativo multi-sucursal, personalización white-label y aplicación móvil en React Native (Expo SDK 58).
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
@@ -56,6 +56,7 @@
                     <span class="tag">React Native (Expo)</span>
                     <span class="tag">Multi-Tenant</span>
                     <span class="tag">White-Label</span>
+                    <span class="tag">QR Attendance</span>
                 </div>
                 <div class="article-actions">
                     <span class="private-badge">Repositorio privado · Demo bajo solicitud</span>
@@ -64,33 +65,62 @@
         </header>
 
         <section class="article-section">
-            <h2>Plataforma Desacoplada en 3 Módulos</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                MyAcademy nació para digitalizar academias con múltiples sedes (como Del Valle y Lindavista) y escaló hacia una arquitectura multi-tenant capaz de operar distintas marcas desde una misma base de código.
+                Administrar una academia con múltiples sedes (como Yoga, Gimnasia o Danza Aérea en sedes Del Valle y Lindavista) implica coordinar horarios semanales, profesores, paquetes de clases, clases muestra, nómina y asistencias sin que la información de una sucursal se mezcle con otra.
             </p>
+            <p>
+                <strong>MyAcademy</strong> nació para resolver esa operación diaria y evolucionó hacia una plataforma <strong>SaaS Multi-Tenant White-Label</strong> capaz de operar distintas academias (como <em>Colmmena</em> y <em>Tribu Timbera</em>) desde una misma infraestructura, adaptando marca, colores y permisos por rol en tiempo real.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>Arquitectura White-Label y Control Granular</h2>
             <div class="feature-grid">
                 <div class="feature-item">
                     <h3>Permisos por Rol (<code>role_permissions</code>)</h3>
-                    <p>Permite al superadministrador habilitar o bloquear paneles Web y pestañas móviles por rol (<code>owner</code>, <code>admin</code>, <code>teacher</code>, <code>student</code>).</p>
+                    <p>JSON dinámico en base de datos que permite a Root activar o desactivar módulos Web y pestañas Mobile por rol (<code>owner</code>, <code>admin</code>, <code>teacher</code>, <code>student</code>).</p>
                 </div>
                 <div class="feature-item">
-                    <h3>White-Label (14 Tokens CSS)</h3>
-                    <p>Inyección dinámica de <code>theme_colors</code> por tenant (colores primarios, fondos, sidebar y botones) desde la consola Root.</p>
+                    <h3>Tema Dinámico (14 Tokens CSS)</h3>
+                    <p><code>TenantContext</code> inyecta variables CSS desde <code>tenants.theme_colors</code> (fondos, acentos, sidebar, texto y botones) para cada academia.</p>
                 </div>
                 <div class="feature-item">
                     <h3>Filtro Global de Sedes</h3>
-                    <p>Selector centralizado en el Navbar que sincroniza horarios, alumnos, clases muestra, escáner QR, nómina y analíticas vía <code>X-Tenant-Slug</code>.</p>
+                    <p>Un selector único en el Navbar sincroniza calendario, alumnos, clases muestra, escáner QR, nómina y analíticas usando el encabezado <code>X-Tenant-Slug</code>.</p>
                 </div>
             </div>
         </section>
 
         <section class="article-section">
-            <h2>Operación en Tiempo Real</h2>
+            <h2>Seguridad Multi-Tenant y Operación en Vivo</h2>
             <ul class="article-list">
-                <li><strong>Gestión Académica Completa:</strong> Catálogo de disciplinas, paquetes, membresías, calendario semanal de clases y control de asistencia por código QR.</li>
-                <li><strong>Aislamiento Multi-Tenant:</strong> Filtrado estricto en endpoints globales (<code>resolve_tenant_filter</code>) para evitar cruces de datos entre academias incluso durante auditorías de Root.</li>
-                <li><strong>App Móvil Expo SDK 58:</strong> Experiencia nativa para alumnos y profesores sincronizada con la API en FastAPI.</li>
+                <li><strong>Aislamiento Estricto:</strong> El resolvedor <code>resolve_tenant_filter</code> aplica filtrado por tenant incluso en endpoints globales (<code>/users/all</code>) cuando un usuario Root explora una academia específica.</li>
+                <li><strong>Escáner QR y Nómina:</strong> Control de asistencia en puerta desde la app móvil y cálculo automático de pagos por clase impartida.</li>
+                <li><strong>Semillas Reproducibles:</strong> Scripts de inicialización para catálogos completos (17 disciplinas, paquetes de adultos/jóvenes y 97 horarios semanales).</li>
             </ul>
+            <div class="code-block">PATCH /api/root/tenants/{id}/permissions  # Permisos Web y Mobile por rol
+GET   /api/stats?branches=del-valle        # Analítica filtrada por sede
+Header: X-Tenant-Slug: colmmena            # Aislamiento multi-tenant</div>
+        </section>
+
+        <section class="article-section" id="galeria-myacademy">
+            <h2>Galería del Sistema en Acción</h2>
+            <p class="muted">Haz clic en cualquier captura para abrir el visor ampliado.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/proyectos/myacademy/dashboard.png" alt="Panel administrativo y calendario multi-sucursal" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 1: Dashboard Web ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/myacademy/whitelabel.png" alt="Consola Root de personalización white-label" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 2: White-Label &amp; Roles ]</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/proyectos/myacademy/mobile_qr.png" alt="App móvil Expo con escáner QR y horarios" class="gallery-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="gallery-placeholder" style="display:none;">[ Galería 3: App Móvil Expo ]</span>
+                </div>
+            </div>
         </section>
 
         <div class="story-nav-footer">
@@ -98,6 +128,16 @@
             <a href="wepay.html" class="back-link">Siguiente: 08 · WePay →</a>
         </div>
     </main>
+
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
+    </div>
 
     <footer class="site-footer">
         <div class="container footer-inner">

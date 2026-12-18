@@ -47,7 +47,7 @@
             <p class="article-kicker">03 · RL &amp; Algoritmos Híbridos</p>
             <h1>Sistema ORO (Cerebro v7)</h1>
             <p class="article-subtitle">
-                Motor de trading algorítmico y backtesting cuantitativo especializado en el mercado del Oro (XAU/USD), impulsado por algoritmos genéticos híbridos, redes neuronales y entornos Gymnasium.
+                Motor de trading algorítmico y backtesting cuantitativo especializado en el mercado del Oro (XAU/USD), impulsado por algoritmos genéticos híbridos, redes neuronales y entornos de simulación Gymnasium.
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
@@ -55,26 +55,32 @@
                     <span class="tag">Gymnasium</span>
                     <span class="tag">Redes Neuronales</span>
                     <span class="tag">Algoritmos Genéticos</span>
-                    <span class="tag">Backtesting</span>
+                    <span class="tag">Walk-Forward</span>
+                    <span class="tag">XAU/USD</span>
                 </div>
             </div>
         </header>
 
         <section class="article-section">
-            <h2>El Algoritmo y el Mercado</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                El proyecto ORO es un sistema automatizado diseñado para analizar, evaluar y ejecutar estrategias de trading en mercados de alta volatilidad y liquidez, centrado específicamente en el oro (XAU/USD).
+                Operar el mercado del oro (XAU/USD) presenta un desafío clásico en finanzas cuantitativas: los regímenes de volatilidad cambian bruscamente ante noticias macroeconómicas, haciendo que las estrategias basadas en reglas estáticas o sobreajustadas (<em>overfitting</em>) fallen en cuanto salen de su ventana de entrenamiento.
             </p>
             <p>
-                En su núcleo opera la arquitectura <strong>Cerebro v7</strong>, un motor lógico capaz de procesar decenas de miles de velas históricas (OHLCV en marcos de 15 minutos) para identificar patrones de entrada y salida bajo gestión estricta de riesgo paramétrico.
+                ORO (<strong>Cerebro v7</strong>) resuelve este problema integrando un simulador realista de mercado compatible con <strong>Gymnasium</strong>, optimización evolutiva híbrida con redes neuronales y validación estricta <strong>Walk-Forward</strong> sobre decenas de miles de velas históricas de 15 minutos.
             </p>
         </section>
 
         <section class="article-section">
-            <h2>Simulación y Entrenamiento con Gymnasium</h2>
+            <h2>Simulación de Mercado con Gymnasium y Cerebro v7</h2>
             <p>
-                Para validar la robustez de cada estrategia antes de exponer capital real, el sistema encapsula la dinámica del mercado dentro de un entorno compatible con <strong>Gymnasium</strong>. El agente interactúa con series temporales financieras paso a paso, permitiendo optimización evolutiva y pruebas walk-forward sin sesgo de futuro.
+                Para evitar sesgos de futuro (<em>look-ahead bias</em>) y simular fricciones reales como spreads y gestión de riesgo paramétrica, la lógica del mercado se encapsuló en un entorno estándar de aprendizaje por refuerzo (<code>GoldMarketEnv</code>).
             </p>
+            <ul class="article-list">
+                <li><strong>Espacio de Estados (Windowing):</strong> Ventanas deslizantes de velas OHLCV e indicadores técnicos normalizados.</li>
+                <li><strong>Arquitectura Híbrida:</strong> Algoritmos genéticos que evolucionan hiperparámetros y pesos junto con redes neuronales encargadas de la señal direccional.</li>
+                <li><strong>Gestión de Riesgo:</strong> Control explícito de exposición, stop-loss dinámico y penalización por drawdown durante la evaluación de recompensa.</li>
+            </ul>
             <div class="code-block"># Inicialización del entorno de simulación del mercado
 env = GoldMarketEnv(historical_data, window_size=60)
 state = env.reset()
@@ -90,9 +96,9 @@ while not done:
         </section>
 
         <section class="article-section">
-            <h2>Métricas Cuantitativas y Walk-Forward</h2>
+            <h2>Métricas Cuantitativas y Validación Walk-Forward</h2>
             <p>
-                La estabilidad de un sistema cuantitativo se evalúa por su curva de capital (<em>Equity Curve</em>) frente al drawdown máximo en periodos fuera de muestra. Las pruebas abarcaron ventanas de hasta 50,000 velas en temporalidad de 15 minutos.
+                La estabilidad de un sistema algorítmico se mide por su capacidad de sostener una curva de capital (<em>Equity Curve</em>) consistente fuera de muestra. Se ejecutaron pruebas masivas de backtesting (50,000 velas de 15M) seguidas de ventanas Walk-Forward para verificar la generalización en tiempo real.
             </p>
             <div class="metrics-grid">
                 <div class="metric-card">

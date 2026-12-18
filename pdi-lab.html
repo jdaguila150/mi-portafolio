@@ -47,7 +47,7 @@
             <p class="article-kicker">05 · Procesamiento Digital</p>
             <h1>PDI Lab</h1>
             <p class="article-subtitle">
-                Entorno de escritorio científico para manipulación matricial de imágenes, inyección y mitigación de ruido, análisis de histogramas y detección de bordes.
+                Entorno de escritorio científico para manipulación matricial de imágenes, inyección y mitigación de ruido, análisis de histogramas en tiempo real y detección de bordes.
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
@@ -63,16 +63,19 @@
         </header>
 
         <section class="article-section">
-            <h2>Estructura del Sistema</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                PDI Lab es una aplicación de escritorio pensada para aplicar transformaciones matemáticas de bajo nivel sobre señales bidimensionales. A diferencia de un editor convencional, prioriza el control exacto sobre las matrices de píxeles y la inspección en tiempo real de histogramas y canales de color.
+                Los editores gráficos comerciales esconden la matemática detrás de filtros artísticos, mientras que probar algoritmos en scripts sueltos de Python obliga a reejecutar el programa cada vez que se ajusta un parámetro o se compara un histograma.
+            </p>
+            <p>
+                <strong>PDI Lab</strong> resuelve esa brecha ofreciendo un laboratorio interactivo de escritorio donde cada operación —desde inyectar ruido controlado hasta aplicar kernels convolucionales— se ejecuta directamente sobre matrices NumPy y actualiza al instante el lienzo y su histograma.
             </p>
         </section>
 
         <section class="article-section">
             <h2>Interfaz PyQt6 y Edición No Destructiva</h2>
             <p>
-                Construida sobre <strong>PyQt6</strong>, la aplicación mantiene una renderización fluida en el lienzo principal. Para garantizar experimentación segura, integra un sistema de <strong>Deshacer / Rehacer (Undo / Redo)</strong> basado en pilas de estados que permite recorrer la línea de tiempo de filtros sin alterar la matriz original.
+                Construida sobre <strong>PyQt6</strong>, la aplicación mantiene una renderización nativa de baja latencia. Para permitir experimentación libre sin corromper la imagen base, se implementó un sistema completo de <strong>Deshacer / Rehacer (Undo / Redo)</strong> basado en pilas de estados que guarda cada transformación matricial en una línea de tiempo navegable.
             </p>
             <div class="image-showcase">
                 <img src="assets/proyectos/pdi-lab/interfaz.png" alt="Interfaz Gráfica de PDI Lab">
@@ -81,13 +84,13 @@
         </section>
 
         <section class="article-section">
-            <h2>Pipeline de Ruido y Detección de Bordes</h2>
+            <h2>Pipeline Matemático: Ruido, Restauración y Bordes</h2>
             <ul class="article-list">
-                <li><strong>Modelado e Inyección de Ruido:</strong> Simulación analítica de degradación mediante ruido Gaussiano y ruido impulsivo (Sal y Pimienta).</li>
+                <li><strong>Modelado e Inyección de Ruido:</strong> Simulación analítica de degradación física mediante ruido Gaussiano y ruido impulsivo (Sal y Pimienta).</li>
                 <li><strong>Filtros de Mitigación:</strong> Kernels espaciales de media, mediana y suavizado gaussiano para restaurar la señal reduciendo la distorsión.</li>
-                <li><strong>Operadores Convolucionales de Bordes:</strong> Filtros de primer y segundo orden como <em>Sobel</em>, <em>Prewitt</em> y el detector adaptativo <em>Canny</em>.</li>
+                <li><strong>Operadores Convolucionales de Bordes:</strong> Filtros diferenciales de primer y segundo orden como <em>Sobel</em>, <em>Prewitt</em> y el detector adaptativo <em>Canny</em> para aislamiento de contornos.</li>
             </ul>
-            <div class="code-block"># Pipeline analítico típico en PDI Lab:
+            <div class="code-block"># Ejemplo de pipeline analítico ejecutado por el Core:
 [Imagen Base] -> [Inyección: Ruido Sal y Pimienta] -> [Filtro Mediana 5x5] -> [Operador Canny]</div>
             <div class="image-showcase">
                 <img src="assets/proyectos/pdi-lab/ruido_sal_y_pimienta.png" alt="Inyección de ruido Sal y Pimienta">

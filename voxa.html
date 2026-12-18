@@ -44,10 +44,10 @@
         </div>
 
         <header class="article-header">
-            <p class="article-kicker">09 · Marketplace P2P</p>
+            <p class="article-kicker">09 · Marketplace P2P &amp; B2B/B2C</p>
             <h1>VOXA</h1>
             <p class="article-subtitle">
-                Plataforma P2P y B2B/B2C de compra y venta de productos y servicios con gestión de suscripciones, endpoints asíncronos en FastAPI e interfaz responsiva en React.
+                Plataforma P2P y B2B/B2C de compra y venta de productos y servicios con gestión de suscripciones por nivel, endpoints asíncronos en FastAPI y una interfaz responsiva en React.
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
@@ -55,46 +55,50 @@
                     <span class="tag">FastAPI</span>
                     <span class="tag">PostgreSQL</span>
                     <span class="tag">Async Python</span>
-                    <span class="tag">SaaS</span>
+                    <span class="tag">Arquitectura SaaS</span>
                 </div>
             </div>
         </header>
 
         <section class="article-section">
-            <h2>Arquitectura B2B / B2C y P2P</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                VOXA fue diseñada para resolver la administración de roles, conexiones comerciales y niveles de acceso entre proveedores, negocios y usuarios finales. La arquitectura separa completamente el frontend en React de una API REST asíncrona respaldada por PostgreSQL.
+                Conectar proveedores, negocios y compradores directos en un mismo marketplace requiere reglas de visibilidad, cuotas de publicación y permisos muy distintos según el tipo de cuenta y plan contratado.
+            </p>
+            <p>
+                <strong>VOXA</strong> resuelve esa complejidad orquestando flujos diferenciados por rol y nivel de suscripción sobre una arquitectura desacoplada: un frontend dinámico en React conectado a una API REST asíncrona respaldada por PostgreSQL.
             </p>
         </section>
 
         <section class="article-section">
-            <h2>Interfaz Dinámica por Rol</h2>
+            <h2>Interfaz Dinámica y Adaptativa por Rol</h2>
             <p>
-                Para manejar alta densidad de publicaciones y conexiones sin perder claridad, se diseñó un sistema de navegación lateral adaptativo y vistas renderizadas condicionalmente según el nivel de suscripción y las cuotas activas de cada cuenta.
+                El reto principal en el frontend fue manejar una gran densidad de publicaciones, conexiones comerciales y métricas sin sacrificar usabilidad. Se implementó un sistema de menús laterales adaptativos y renderizado condicional que ajusta la experiencia en tiempo real según el dispositivo y la suscripción activa.
             </p>
             <div class="feature-grid">
                 <div class="feature-item">
                     <h3>Sidebar Adaptativo</h3>
-                    <p>Navegación colapsable y paramétrica que enruta hacia los módulos habilitados para cada perfil.</p>
+                    <p>Navegación colapsable y paramétrica que enruta hacia los paneles de control específicos de cada perfil.</p>
                 </div>
                 <div class="feature-item">
                     <h3>Gestión de Suscripciones</h3>
-                    <p>Control de privilegios, cuotas de publicación y características por nivel de proveedor.</p>
+                    <p>Control visual y funcional de privilegios, cuotas de publicación y características habilitadas por nivel de proveedor.</p>
                 </div>
             </div>
             <div class="image-showcase">
                 <img src="assets/proyectos/voxa/principal_voxa.png" alt="Dashboard e Interfaz Responsiva de VOXA">
-                <div class="image-caption">Panel principal de VOXA mostrando navegación lateral y componentes modulares.</div>
+                <div class="image-caption">Panel administrativo de VOXA mostrando navegación lateral adaptativa y módulos principales.</div>
             </div>
         </section>
 
         <section class="article-section">
             <h2>Endpoints Asíncronos con FastAPI</h2>
             <p>
-                Para soportar concurrencia elevada sin bloquear el <em>event loop</em>, las rutas críticas de verificación de cuotas, cruce de permisos y resolución de suscripciones operan de forma asíncrona sobre FastAPI.
+                Para sostener múltiples usuarios y proveedores concurrentes sin bloquear el <em>event loop</em>, las rutas críticas de verificación de cuotas, consultas a PostgreSQL y resolución de permisos de suscripción operan de forma asíncrona sobre <strong>FastAPI</strong>.
             </p>
             <div class="code-block">@app.get("/api/v1/vendors/{vendor_id}/subscription", response_model=SubscriptionTier)
 async def get_vendor_tier(vendor_id: int, db: Session = Depends(get_db)):
+    # Resolución asíncrona de tiers sin bloquear el event loop
     tier_data = await subscription_service.resolve_tier_access(vendor_id, db)
     return tier_data</div>
         </section>

@@ -44,10 +44,10 @@
         </div>
 
         <header class="article-header">
-            <p class="article-kicker">01 · IA Generativa &amp; Gestos</p>
+            <p class="article-kicker">01 · IA Generativa &amp; Control por Gestos</p>
             <h1>Desire</h1>
             <p class="article-subtitle">
-                Ecosistema inteligente para la generación automática de presentaciones PowerPoint en tiempo real y control interactivo mediante gestos de la mano y lenguaje natural.
+                Ecosistema inteligente para la generación automática de presentaciones PowerPoint en tiempo real y control interactivo sin contacto mediante seguimiento esquelético de manos y procesamiento de lenguaje natural.
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
@@ -56,6 +56,7 @@
                     <span class="tag">Generative AI</span>
                     <span class="tag">MediaPipe</span>
                     <span class="tag">OpenCV</span>
+                    <span class="tag">python-pptx</span>
                 </div>
                 <div class="article-actions">
                     <a href="https://github.com/jdaguila150/desire" target="_blank" rel="noopener noreferrer" class="pill-btn">Repo Desire ↗</a>
@@ -65,24 +66,29 @@
         </header>
 
         <section class="article-section">
-            <h2>El Concepto del Proyecto</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                Desire nace de la necesidad de modernizar la forma en que creamos y exponemos información. El sistema elimina dos grandes fricciones: el tiempo invertido en diseñar diapositivas desde cero y la dependencia de hardware externo (como <em>clickers</em> o ratones) durante una presentación.
+                Preparar y exponer una presentación técnica o académica suele implicar dos cuellos de botella: invertir horas estructurando y maquetando diapositivas desde cero, y depender de hardware físico (clickers, teclado o ratón) que ata al ponente a un escritorio durante la charla.
             </p>
             <p>
-                Combina dos pipelines de Inteligencia Artificial: uno generativo para estructurar el contenido en PowerPoint y otro de reconocimiento de gestos en tiempo real para la interacción humano-máquina sin contacto.
+                Desire unifica ambos momentos en un solo flujo de trabajo: a partir de una instrucción en lenguaje natural o comando de voz, genera automáticamente la estructura y el archivo <code>.pptx</code>, y durante la exposición convierte la cámara web en un sensor de gestos capaz de controlar la presentación a distancia.
             </p>
         </section>
 
         <section class="article-section">
-            <h2>Pipeline 1: Generación de Presentaciones (NLP)</h2>
+            <h2>Pipeline 1: Generación Automática mediante NLP e IA</h2>
             <p>
-                El módulo de creación automática permite ingresar un <em>prompt</em> en lenguaje natural describiendo el tema de la exposición. Utilizando procesamiento de lenguaje natural e IA generativa, Desire interpreta la solicitud, extrae puntos clave y estructura automáticamente diapositivas listas para presentar.
+                El módulo generativo recibe un <em>prompt</em> en lenguaje natural describiendo el tema, el nivel de profundidad y el público objetivo. El motor de NLP descompone la petición en una jerarquía de secciones, redacta viñetas concisas y ensambla cada diapositiva de forma programática.
             </p>
+            <ul class="article-list">
+                <li><strong>Comprensión de Intención:</strong> Extracción de entidades clave, subtemas y secuencia narrativa lógica.</li>
+                <li><strong>Hilo de Audio Asíncrono:</strong> Captura de instrucciones por voz en paralelo sin congelar la interfaz principal.</li>
+                <li><strong>Renderizado Automático:</strong> Construcción directa de diapositivas con jerarquía tipográfica y diseño consistente.</li>
+            </ul>
             <div class="code-block">// Flujo de Generación Automática:
-1. Entrada de texto / voz: "Haz una presentación sobre Computación Cuántica"
-2. Motor NLP: Extracción de entidades y jerarquización de temas
-3. Renderizado: Generación automática de diapositivas con formato estructurado</div>
+1. Entrada (texto / voz): "Haz una presentación sobre Computación Cuántica"
+2. Motor NLP / GenAI: Extracción de conceptos y jerarquización por diapositiva
+3. Constructor PPTX: Renderizado automático de títulos, puntos clave y formato</div>
             <div class="image-showcase">
                 <img src="assets/proyectos/desire/pipeline_desire.png" alt="Interfaz de Generación por NLP">
                 <div class="image-caption">Módulo de generación de diapositivas a partir de instrucciones en lenguaje natural.</div>
@@ -90,12 +96,12 @@
         </section>
 
         <section class="article-section">
-            <h2>Pipeline 2: Control por Gestos en Tiempo Real</h2>
+            <h2>Pipeline 2: Control por Gestos y Arquitectura Concurrente</h2>
             <p>
-                Para la exposición, Desire reemplaza los controles físicos usando la cámara del equipo. Con <strong>OpenCV</strong> para la captura de video y <strong>MediaPipe</strong> para el seguimiento esquelético de las manos, el sistema mapea gestos físicos directamente a comandos de navegación.
+                Para la fase de exposición, Desire sustituye los controles físicos utilizando la cámara del equipo. Combinando <strong>OpenCV</strong> para la captura de video y <strong>MediaPipe Hands</strong> para la detección de 21 <em>landmarks</em> esqueléticos por mano, el sistema interpreta movimientos en tiempo real.
             </p>
             <p>
-                El algoritmo calcula la posición relativa de los <em>landmarks</em> de los dedos en cada cuadro. Un deslizamiento de la mano hacia la derecha o izquierda se traduce instantáneamente en avanzar o retroceder diapositivas con latencia mínima.
+                Para evitar disparos accidentales por movimientos naturales al hablar, se implementó una ventana temporal de confirmación y un enfriamiento (<em>cooldown</em>) entre gestos. Un deslizamiento claro hacia la derecha o izquierda emite la señal de navegación de diapositivas con latencia imperceptible, mientras hilos independientes mantienen fluida la escucha de audio y el procesamiento de cuadros.
             </p>
             <div class="image-showcase">
                 <img src="assets/proyectos/desire/gestos_navegacion.png" alt="Demostración de Reconocimiento de Gestos">

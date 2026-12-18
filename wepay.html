@@ -47,7 +47,7 @@
             <p class="article-kicker">08 · Fintech &amp; Analítica</p>
             <h1>WePay</h1>
             <p class="article-subtitle">
-                Aplicación web financiera para restaurantes y cuentas compartidas, basada en microservicios, API Gateway unificado y comunicación en tiempo real con WebSockets.
+                Aplicación web financiera para restaurantes y cuentas compartidas, basada en microservicios, API Gateway unificado, gestión de sesiones y comunicación bidireccional en tiempo real con WebSockets.
             </p>
             <div class="article-meta-row">
                 <div class="article-tags">
@@ -64,12 +64,19 @@
         </header>
 
         <section class="article-section">
-            <h2>Arquitectura y API Gateway</h2>
+            <h2>Qué Problema Resuelve</h2>
             <p>
-                WePay gestiona cuentas de mesa, división de pagos entre comensales mediante códigos QR y paneles administrativos para restaurantes. Para desacoplar módulos y escalar de forma independiente, todas las peticiones del cliente pasan a través de un <strong>API Gateway</strong> unificado.
+                Dividir la cuenta en un restaurante entre varias personas suele ser lento e incómodo para comensales y meseros, mientras que los administradores necesitan visibilidad en tiempo real sobre mesas abiertas, consumo por platillo y cierres de caja.
             </p>
             <p>
-                Este Gateway centraliza la validación de tokens, el control de sesiones y el enrutamiento hacia los servicios internos de administración, menús y facturación.
+                <strong>WePay</strong> permite a los comensales escanear un código QR en su mesa, ver su consumo sincronizado y dividir exactamente lo que pidió cada quien, mientras el restaurante gestiona menús, sucursales y analítica en vivo desde un panel central.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>Arquitectura de Microservicios y API Gateway</h2>
+            <p>
+                Para evitar acoplamiento fuerte y escalar módulos de forma independiente, todas las peticiones de los clientes pasan a través de un <strong>API Gateway</strong> unificado que centraliza la validación de tokens, el <em>rate limiting</em> y el control global de sesiones antes de enrutar hacia los servicios internos.
             </p>
             <div class="image-showcase">
                 <img src="assets/proyectos/wepay/cuenta.png" alt="Vista de cuenta de mesa en WePay">
@@ -78,12 +85,12 @@
         </section>
 
         <section class="article-section">
-            <h2>Reto Técnico: WebSockets detrás del Gateway</h2>
+            <h2>Reto Técnico: WebSockets detrás del API Gateway</h2>
             <p>
-                Uno de los retos más interesantes fue habilitar notificaciones en vivo al dividir una cuenta mediante <strong>WebSockets</strong> detrás del API Gateway, donde inicialmente surgieron rechazos <strong>HTTP 403 (Forbidden)</strong> durante el handshake.
+                Al habilitar actualizaciones instantáneas vía <strong>WebSockets</strong> cuando un comensal selecciona o paga un platillo de la mesa, surgieron rechazos <strong>HTTP 403 (Forbidden)</strong> durante el <em>handshake</em> inicial detrás del API Gateway.
             </p>
             <p>
-                El problema ocurría al delegar la validación de sesión en conexiones de actualización (<em>Upgrade</em>). Refactorizar la deserialización de sesión directamente en el punto de entrada del Gateway permitió establecer túneles WebSocket persistentes y seguros sin interrupciones.
+                La causa estaba en cómo el Gateway delegaba la validación de sesión para protocolos de actualización (<em>Upgrade</em>). Se refactorizó la capa de autenticación para interceptar y deserializar la sesión directamente en el punto de entrada antes de abrir el túnel TCP del WebSocket, logrando conexiones persistentes y seguras en tiempo real.
             </p>
             <div class="image-showcase">
                 <img src="assets/proyectos/wepay/dividir_cuenta.png" alt="División de cuenta en tiempo real">
