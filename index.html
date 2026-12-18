@@ -4,198 +4,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portafolio de Proyectos</title>
+    <title>Josué Aguila — Ingeniero en IA</title>
+    <meta name="description" content="Portafolio editorial de Josué Daniel Aguila Ortega, Ingeniero en Inteligencia Artificial y desarrollador full-stack.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Mi Portafolio de Ingeniería & Desarrollo</h1>
-        <p>Una muestra visual de mis proyectos, arquitecturas y soluciones tecnológicas</p>
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Edición Personal · Portafolio &amp; Notas de Ingeniería</span>
+            <span>Ciudad de México · 2026 · Abierto a nuevos retos</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="brand">Josué Aguila.</a>
+
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#carta">Carta</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#stack">Stack</a></li>
+                    <li><a href="#certificaciones">Certificaciones</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <div class="container">
-        <main class="portfolio-grid">
+    <main class="container">
 
-            <article class="project-card">
-                <div class="card-image-wrapper">
-                    <img src="assets/proyectos/desire/desire_logo.png" alt="Diagrama de Arquitectura">
+        <section class="hero reveal">
+            <p class="eyebrow">Ingeniero en Inteligencia Artificial</p>
+            <h1>Hola, soy Josué. Construyo sistemas de <em>IA</em> y software que se sienten humanos.</h1>
+            <p class="hero-sub">
+                Me gusta convertir ideas complejas —desde detectar cataratas en un celular hasta controlar presentaciones con las manos— en herramientas claras, útiles y bien hechas.
+            </p>
+
+            <div class="hero-ctas">
+                <a href="#proyectos" class="btn-primary">Ver los 10 proyectos ↓</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">Descargar CV (PDF)</a>
+
+                <div class="hero-links">
+                    <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="aguila.ortega.josue.daniel@gmail.com">aguila.ortega.josue.daniel@gmail.com</button>
                 </div>
-                <div class="card-content">
-                    <div class="tags">
+            </div>
+        </section>
+
+        <section id="carta" class="letter-section reveal">
+            <article class="letter-card">
+                <div class="letter-header">
+                    <span class="letter-kicker">Carta de Presentación · Nota del Autor</span>
+                    <span class="letter-meta">Lectura: 1 min</span>
+                </div>
+
+                <div class="letter-grid">
+                    <div class="letter-lead">
+                        <h2>Más allá del código: por qué construyo lo que construyo.</h2>
+                        <p class="letter-signature">— Josué Daniel Aguila Ortega</p>
+                    </div>
+
+                    <div class="letter-body">
+                        <p>
+                            ¡Hola! Gracias por pasarte por aquí. Soy Ingeniero en Inteligencia Artificial y desarrollador full-stack. Lo que más disfruto de esta carrera no es solo entrenar modelos o escribir APIs rápidas, sino ver cómo una idea en una libreta termina ayudando a alguien en el mundo real.
+                        </p>
+                        <p>
+                            En este espacio reuní 10 proyectos muy distintos entre sí: desde algoritmos inteligentes para tamizaje médico y bots de trading, hasta plataformas completas para academias y control de asistencia. Si tienes un proyecto en mente, una vacante o simplemente quieres platicar de tecnología, escríbeme con toda confianza.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <hr class="section-divider">
+
+        <section id="proyectos" class="section-block">
+            <div class="section-header reveal">
+                <h2>Proyectos Seleccionados</h2>
+                <span class="section-index">Sección 01 · 10 Proyectos</span>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- 01. Desire -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/desire/desire_logo.png" alt="Logo del proyecto Desire">
+                    </div>
+                    <span class="card-meta">01 · IA Generativa &amp; Gestos</span>
+                    <h3>Desire</h3>
+                    <p class="card-desc">
+                        Presentaciones de PowerPoint generadas en tiempo real con IA y controladas con gestos de la mano mediante MediaPipe.
+                    </p>
+                    <div class="card-tags">
                         <span class="tag">Python</span>
-                        <span class="tag">NPL</span>
-                        <span class="tag">Generative IA</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">Generative AI</span>
                         <span class="tag">MediaPipe</span>
                     </div>
-                    <h3>Desire</h3>
-                    <p>Sistema encargado de crear presentaciones de Power Point en tiempo real, permitiendo la
-                        navegación dentro de la presentación utilizando interacciones basadas en gestos.</p>
                     <div class="card-links">
-                        <a href="desire.html" class="btn btn-secondary">Ver más</a>
-                        <a href="desire.html#galeria-desire" class="btn btn-primary">Galeria</a>
+                        <a href="desire.html" class="card-link-primary">Leer historia técnica →</a>
+                        <a href="https://github.com/jdaguila150/desire" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
                     </div>
-                </div>
-            </article>
+                </article>
 
+                <!-- 02. Triaje de Cataratas -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/redes_cataratas/cover.png" alt="Captura del sistema de Triaje de Cataratas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="media-placeholder" style="display:none;">[ Imagen / Captura: Triaje de Cataratas ]</span>
+                    </div>
+                    <span class="card-meta">02 · Deep Learning &amp; Salud</span>
+                    <h3>Triaje de Cataratas</h3>
+                    <p class="card-desc">
+                        Apoyo al tamizaje médico offline usando Redes Neuronales Convolucionales ligeras y mapas explicables (Grad-CAM) en Android.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">CNN</span>
+                        <span class="tag">Grad-CAM</span>
+                        <span class="tag">Android</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/jdaguila150/redes_cataratas" target="_blank" rel="noopener noreferrer" class="card-link-primary">Ver repositorio →</a>
+                        <a href="https://github.com/jdaguila150/redes_cataratas" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
+                    </div>
+                </article>
 
-            <article class="project-card">
-                <div class="card-image-wrapper">
-                    <img src="assets/proyectos/oro/oro_logo.png" alt="Diagrama de Arquitectura">
-                </div>
-                <div class="card-content">
-                    <div class="tags">
+                <!-- 03. ORO -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/oro/oro_logo.png" alt="Logo del proyecto ORO Trading Bot">
+                    </div>
+                    <span class="card-meta">03 · RL &amp; Algoritmos Híbridos</span>
+                    <h3>ORO Trading Bot</h3>
+                    <p class="card-desc">
+                        Bot de trading especializado en oro basado en algoritmos genéticos híbridos combinados con redes neuronales en Gymnasium.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">Python</span>
                         <span class="tag">Redes Neuronales</span>
-                        <span class="tag">Algoritmos Híbridos</span>
                         <span class="tag">Gymnasium</span>
                     </div>
-                    <h3>ORO</h3>
-                    <p>Bot de trading especilizado en oro, basado en algoritmos genéticos híbridos combinado con redes
-                        neuronales.</p>
                     <div class="card-links">
-                        <a href="oro.html" class="btn btn-secondary">Ver más</a>
-                        <a href="oro.html#galeria-oro" class="btn btn-primary">Galeria</a>
+                        <a href="oro.html" class="card-link-primary">Leer historia técnica →</a>
+                        <a href="oro.html#galeria-oro" class="card-link-secondary">Galería →</a>
                     </div>
-                </div>
-            </article>
+                </article>
 
-
-            <article class="project-card">
-                <div class="card-image-wrapper">
-                    <img src="assets/proyectos/wepay/wepay_logo.png" alt="Diagrama de Arquitectura">
-                </div>
-                <div class="card-content">
-                    <div class="tags">
-                        <span class="tag">React</span>
-                        <span class="tag">Fast API</span>
-                        <span class="tag">PostgreSQL</span>
+                <!-- 04. Ecobici Balance -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/ecobici-balance/cover.png" alt="Captura del proyecto Ecobici Balance" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="media-placeholder" style="display:none;">[ Imagen / Captura: Ecobici Balance ]</span>
                     </div>
-                    <h3>WePay</h3>
-                    <p>Aplicación web completa con vistas de administración, control de sesiones y paneles interactivos
-                        de analítica en tiempo real.</p>
+                    <span class="card-meta">04 · Predicción &amp; Movilidad</span>
+                    <h3>Ecobici Balance</h3>
+                    <p class="card-desc">
+                        Predicción de demanda y balanceo de estaciones de bicicletas con modelos predictivos, API backend, dashboard web y app móvil.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Dashboard</span>
+                        <span class="tag">Mobile</span>
+                    </div>
                     <div class="card-links">
-                        <a href="wepay.html" class="btn btn-secondary">Ver más</a>
-                        <a href="wepay.html#galeria-wepay" class="btn btn-primary">Galería</a>
+                        <span class="private-badge">Proyecto privado · Demo bajo solicitud</span>
+                        <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
                     </div>
-                </div>
-            </article>
+                </article>
 
-
-            <article class="project-card">
-                <div class="card-image-wrapper">
-                    <img src="assets/proyectos/pdi-lab/pdi-lab_logo.png" alt="Diagrama de Arquitectura">
-                </div>
-                <div class="card-content">
-                    <div class="tags">
+                <!-- 05. PDI Lab -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/pdi-lab/pdi-lab_logo.png" alt="Logo del proyecto PDI Lab">
+                    </div>
+                    <span class="card-meta">05 · Procesamiento Digital</span>
+                    <h3>PDI Lab</h3>
+                    <p class="card-desc">
+                        Laboratorio interactivo de procesamiento digital de imágenes con todas las operaciones esenciales espaciales y frecuenciales.
+                    </p>
+                    <div class="card-tags">
                         <span class="tag">Python</span>
                         <span class="tag">PyQt6</span>
                         <span class="tag">OpenCV</span>
                     </div>
-                    <h3>PDI Lab</h3>
-                    <p>Laboratorio de procesamiento digital de imagenes, en donde se encontrará todas las operaciones
-                        escenciales para tratar imagenes.</p>
                     <div class="card-links">
-                        <a href="pdi-lab.html" class="btn btn-secondary">Ver más</a>
-                        <a href="pdi-lab.html#galeria-pdi-lab" class="btn btn-primary">Galería</a>
+                        <a href="pdi-lab.html" class="card-link-primary">Leer historia técnica →</a>
+                        <a href="https://github.com/jdaguila150/gestor_procesamiento_digital_imagenes" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
                     </div>
-                </div>
-            </article>
+                </article>
 
-            <article class="project-card">
-                <div class="card-image-wrapper">
-                    <img src="assets/proyectos/voxa/logo.png" alt="Diagrama de Arquitectura">
-                </div>
-                <div class="card-content">
-                    <div class="tags">
-                            <span class="tag">React</span>
-                        <span class="tag">Fast API</span>
+                <!-- 06. Digital Check-In -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/checkpoint/cover.png" alt="Captura del proyecto Digital Check-In" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="media-placeholder" style="display:none;">[ Imagen / Captura: Digital Check-In ]</span>
+                    </div>
+                    <span class="card-meta">06 · SaaS Multi-Tenant</span>
+                    <h3>Digital Check-In</h3>
+                    <p class="card-desc">
+                        Plataforma multi-tenant de control de asistencia laboral con backend en FastAPI, web admin en React y app móvil en Expo.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Expo</span>
+                    </div>
+                    <div class="card-links">
+                        <span class="private-badge">Proyecto privado · Demo bajo solicitud</span>
+                        <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
+                    </div>
+                </article>
+
+                <!-- 07. MyAcademy -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/myacademy/cover.png" alt="Captura del proyecto MyAcademy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="media-placeholder" style="display:none;">[ Imagen / Captura: MyAcademy ]</span>
+                    </div>
+                    <span class="card-meta">07 · Gestión &amp; Móvil</span>
+                    <h3>MyAcademy</h3>
+                    <p class="card-desc">
+                        Plataforma integral multi-sucursal para administrar academias de actividad motriz desde panel web y app móvil nativa.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">React</span>
+                        <span class="tag">React Native</span>
+                    </div>
+                    <div class="card-links">
+                        <span class="private-badge">Proyecto privado · Demo bajo solicitud</span>
+                        <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
+                    </div>
+                </article>
+
+                <!-- 08. WePay -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/wepay/wepay_logo.png" alt="Logo del proyecto WePay">
+                    </div>
+                    <span class="card-meta">08 · Fintech &amp; Analítica</span>
+                    <h3>WePay</h3>
+                    <p class="card-desc">
+                        Aplicación web completa con vistas de administración, control de sesiones y paneles interactivos de analítica en tiempo real.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">FastAPI</span>
                         <span class="tag">PostgreSQL</span>
                     </div>
-                    <h3>VOXA</h3>
-                    <p>Aplicación de compra y venta de productos y servicios P2P.</p>
                     <div class="card-links">
-                        <a href="voxa.html" class="btn btn-secondary">Ver más</a>
-                        <a href="voxa.html#galeria-voxa" class="btn btn-primary">Galería</a>
+                        <a href="wepay.html" class="card-link-primary">Leer historia técnica →</a>
+                        <a href="https://github.com/jdaguila150/wepay_backend" target="_blank" rel="noopener noreferrer" class="card-link-secondary">GitHub ↗</a>
+                    </div>
+                </article>
+
+                <!-- 09. VOXA -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/voxa/logo.png" alt="Logo del proyecto VOXA">
+                    </div>
+                    <span class="card-meta">09 · Marketplace P2P</span>
+                    <h3>VOXA</h3>
+                    <p class="card-desc">
+                        Aplicación de compra y venta directa de productos y servicios entre pares con arquitectura desacoplada frontend/backend.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="voxa.html" class="card-link-primary">Leer historia técnica →</a>
+                        <a href="voxa.html#galeria-voxa" class="card-link-secondary">Galería →</a>
+                    </div>
+                </article>
+
+                <!-- 10. FullMoon -->
+                <article class="project-card reveal">
+                    <div class="card-media">
+                        <img src="assets/proyectos/fullmoon/cover.png" alt="Captura del proyecto FullMoon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="media-placeholder" style="display:none;">[ Imagen / Captura: FullMoon ]</span>
+                    </div>
+                    <span class="card-meta">10 · Gamificación &amp; Web</span>
+                    <h3>FullMoon</h3>
+                    <p class="card-desc">
+                        Plataforma interactiva de retos y progreso de habilidades técnicas construida con API REST en Python y frontend en React + Vite.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Vite</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/jdaguila150/fullMoon-frontend" target="_blank" rel="noopener noreferrer" class="card-link-primary">Ver frontend →</a>
+                        <a href="https://github.com/jdaguila150/fullMoon-backend" target="_blank" rel="noopener noreferrer" class="card-link-secondary">Backend ↗</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="two-col-section">
+            <div id="stack" class="reveal">
+                <p class="col-kicker">Sección 02 · Herramientas</p>
+                <div class="stack-list">
+                    <div class="stack-item">
+                        <p class="stack-label">IA &amp; Aprendizaje Profundo</p>
+                        <p class="stack-values">Python, PyTorch, OpenCV, MediaPipe, Gymnasium, Grad-CAM, NLP</p>
+                    </div>
+                    <div class="stack-item">
+                        <p class="stack-label">Backend &amp; Datos</p>
+                        <p class="stack-values">FastAPI, PostgreSQL, SQLite, Docker, REST APIs</p>
+                    </div>
+                    <div class="stack-item">
+                        <p class="stack-label">Frontend &amp; Móvil</p>
+                        <p class="stack-values">React, Vite, TypeScript, React Native (Expo), PyQt6</p>
                     </div>
                 </div>
-            </article>
+            </div>
 
-        </main>
-        <!-- ==========================================
-        SECCIÓN DE BADGES Y CERTIFICACIONES
-        ========================================== -->
-        <div class="container" style="margin-top: 5rem;">
-            <div style="margin-bottom: 2rem; text-align: left;">
-        <h2 style="font-size: 2rem; color: #1f2937; border-bottom: 3px solid #2563eb; display: inline-block; padding-bottom: 0.5rem; margin-bottom: 0;">
-            Certificaciones
-        </h2>
-        <p style="color: #6b7280; margin-top: 0.5rem;">Credenciales digitales y reconocimientos en la industria tecnológica.</p>
-    </div>
-    
-            <div class="badges-grid">
-                <!-- Badge 1: AWS -->
-                <a href="https://www.credly.com/badges/0abf500b-200a-4e5d-bd9c-2a75802d30e0" target="_blank" class="badge-card">
-                    <div class="badge-icon" style="background-color: #fff9ed;">
-                        <!-- Puedes usar una imagen real del badge de AWS aquí -->
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
-                            alt="AWS Logo">
-                    </div>
-                    <div class="badge-info">
-                        <h4>AWS Certified Cloud Practitioner</h4>
-                        <p>Amazon Web Services (AWS)</p>
-                    </div>
-                </a>
-                <a href="https://www.credly.com/badges/cafd8534-b8e9-48ac-af3c-59de5be1cd05" target="_blank"
-                    class="badge-card">
-                    <div class="badge-icon" style="background-color: #fff9ed;">
-                        <!-- Puedes usar una imagen real del badge de AWS aquí -->
-                        <img src="assets/proyectos/reconocimientos/project-management.png"
-                            alt="KickOff Logo">
-                    </div>
-                    <div class="badge-info">
-                        <h4>Fundamentos de la Dirección de Proyectos Ágiles</h4>
-                        <p>KickOff</p>
-                    </div>
-                </a>
-                <a href="https://www.credly.com/badges/4ab5087e-c658-455b-9819-358bd124601f" target="_blank"
-                    class="badge-card">
-                    <div class="badge-icon" style="background-color: #fff9ed;">
-                        <!-- Puedes usar una imagen real del badge de AWS aquí -->
-                        <img src="assets/proyectos/reconocimientos/project-management.png"
-                            alt="KickOff Logo">
-                    </div>
-                    <div class="badge-info">
-                        <h4>Fundamentos de la Dirección de Proyectos Predictive</h4>
-                        <p>KickOff</p>
-                    </div>
-                </a>
-    
-    <!-- 
-               
-                <a href="URL_DE_TU_CERTIFICADO_VUE" target="_blank" class="badge-card">
-                    <div class="badge-icon" style="background-color: #f0fdf4;">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Vue.js_Logo_2.svg" alt="Vue Logo">
-                    </div>
-                    <div class="badge-info">
-                        <h4>Vue Testing Examination</h4>
-                        <p>Especialización Técnica</p>
-                    </div>
-                </a>
-    
-                <a href="URL_DE_TU_CERTIFICADO_HACKATHON" target="_blank" class="badge-card">
-                    <div class="badge-icon" style="background-color: #f3f4f6;">
-                        <span style="font-size: 2rem;">🏆</span>
-                    </div>
-                    <div class="badge-info">
-                        <h4>Genius Arena Hackathon</h4>
-                        <p>Talent Network</p>
-                    </div>
-                </a> -->
+            <div id="certificaciones" class="reveal">
+                <p class="col-kicker">Sección 03 · Certificaciones</p>
+                <div class="certs-list">
+                    <a href="https://www.credly.com/badges/0abf500b-200a-4e5d-bd9c-2a75802d30e0" target="_blank" rel="noopener noreferrer" class="cert-card">
+                        <div class="cert-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS Logo">
+                        </div>
+                        <div class="cert-info">
+                            <h4>AWS Certified Cloud Practitioner</h4>
+                            <p>Amazon Web Services · Credly ↗</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.credly.com/badges/cafd8534-b8e9-48ac-af3c-59de5be1cd05" target="_blank" rel="noopener noreferrer" class="cert-card">
+                        <div class="cert-icon">
+                            <img src="assets/proyectos/reconocimientos/project-management.png" alt="KickOff Ágil">
+                        </div>
+                        <div class="cert-info">
+                            <h4>Fundamentos de la Dirección de Proyectos Ágiles</h4>
+                            <p>KickOff · Credly ↗</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.credly.com/badges/4ab5087e-c658-455b-9819-358bd124601f" target="_blank" rel="noopener noreferrer" class="cert-card">
+                        <div class="cert-icon">
+                            <img src="assets/proyectos/reconocimientos/project-management.png" alt="KickOff Predictivo">
+                        </div>
+                        <div class="cert-info">
+                            <h4>Fundamentos de la Dirección de Proyectos Predictivos</h4>
+                            <p>KickOff · Credly ↗</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contacto" class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
             </div>
         </div>
-    </div>
+    </footer>
 
+    <script src="js/main.js"></script>
 </body>
 
 </html>
