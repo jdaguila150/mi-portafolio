@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triaje de Cataratas — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
+</head>
+
+<body>
+
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 02</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">02 · Deep Learning &amp; Salud</p>
+            <h1>Sistema de Detección y Triaje de Cataratas</h1>
+            <p class="article-subtitle">
+                Herramienta de triaje médico offline basada en Redes Neuronales Convolucionales ligeras y Visión Explicable (Grad-CAM) optimizada para dispositivos Android mediante ONNX Runtime Mobile.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">CNN</span>
+                    <span class="tag">Grad-CAM</span>
+                    <span class="tag">ONNX</span>
+                    <span class="tag">Android (Kotlin)</span>
+                </div>
+                <div class="article-actions">
+                    <a href="https://github.com/jdaguila150/redes_cataratas" target="_blank" rel="noopener noreferrer" class="pill-btn">Ver en GitHub ↗</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="article-section">
+            <h2>El Problema y el Enfoque Clínico</h2>
+            <p>
+                Desarrollado en ESCOM – IPN, este proyecto busca apoyar el tamizaje temprano de cataratas en entornos sin conectividad a internet, ejecutando toda la inferencia de forma local en un teléfono Android (sin sustituir la valoración de un oftalmólogo).
+            </p>
+            <p>
+                El primer reto fue garantizar la integridad del dataset: se detectaron y eliminaron <strong>118 duplicados exactos</strong> en entrenamiento (mediante SHA-256) y <strong>59 coincidencias por hash perceptual (dHash)</strong> en prueba, asegurando una validación cruzada estratificada de 5 folds sin fuga de datos.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>Pipeline de Preprocesamiento y Arquitecturas CNN</h2>
+            <ul class="article-list">
+                <li><strong>Preprocesamiento Ocular:</strong> Extracción de región de interés (ROI) pupilar, mitigación de reflejos especulares, ecualización adaptativa CLAHE y normalización a <code>224×224×3</code>.</li>
+                <li><strong>Modelos Comparados:</strong> <code>EfficientNet-B0</code> (4.0M parámetros) frente a <code>MobileNetV3-Small</code> (927,585 parámetros) con Global Average Pooling y Dropout 0.3.</li>
+                <li><strong>Visión Explicable (Grad-CAM):</strong> Generación de mapas de calor superpuestos sobre el ojo para mostrar qué regiones guiaron la decisión del modelo.</li>
+            </ul>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">0.9878</div>
+                    <div class="metric-label">AUC-ROC Hold-out (MobileNetV3)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3.55 MB</div>
+                    <div class="metric-label">Modelo ONNX FP32</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">12.78 ms</div>
+                    <div class="metric-label">Latencia Media CPU</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>Exportación ONNX y Despliegue en Android</h2>
+            <p>
+                Durante la exportación móvil se comparó cuantización INT8 post-entrenamiento contra FP32. Aunque INT8 reducía el peso a ~1.1 MB, degradaba las activaciones <code>HardSwish</code> de MobileNetV3 (bajando el AUC-ROC a 0.41–0.65).
+            </p>
+            <p>
+                Dado que el modelo <strong>FP32 ONNX</strong> pesa apenas <code>3.547 MB</code> y responde en <code>12.78 ms</code> (p95 de <code>21.44 ms</code>) manteniendo un <code>AUC-ROC = 0.9826</code>, se integró directamente en la app Kotlin con <code>onnxruntime-android</code> y en un servicio web FastAPI para pruebas rápidas desde navegador.
+            </p>
+            <div class="code-block">python -m pytest -v
+python -m src.training.train_cv --epochs 8
+python -m src.xai.gradcam
+python -m src.export.export_onnx</div>
+        </section>
+
+        <div class="story-nav-footer">
+            <a href="desire.html" class="back-link">← Anterior: 01 · Desire</a>
+            <a href="oro.html" class="back-link">Siguiente: 03 · ORO Trading Bot →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

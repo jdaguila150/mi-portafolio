@@ -74,4 +74,58 @@
     } else {
         revealItems.forEach((el) => el.classList.add('is-visible'));
     }
+
+    // Shared Lightbox for project technical stories
+    const thumbnails = Array.from(document.querySelectorAll('.gallery-thumb'));
+    const lightbox = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+
+    if (thumbnails.length && lightbox && lightboxImg && lightboxCaption) {
+        let currentIndex = 0;
+
+        function renderLightbox() {
+            const target = thumbnails[currentIndex];
+            lightboxImg.src = target.src;
+            lightboxImg.alt = target.alt || 'Imagen del proyecto';
+            lightboxCaption.textContent = target.alt || '';
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            renderLightbox();
+            lightbox.classList.add('is-open');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('is-open');
+        }
+
+        function stepLightbox(delta) {
+            currentIndex = (currentIndex + delta + thumbnails.length) % thumbnails.length;
+            renderLightbox();
+        }
+
+        thumbnails.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => openLightbox(index));
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (prevBtn) prevBtn.addEventListener('click', () => stepLightbox(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepLightbox(1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('is-open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+        });
+    }
 })();

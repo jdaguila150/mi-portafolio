@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyAcademy (Colmmena) — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
+</head>
+
+<body>
+
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 07</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">07 · Gestión Multi-Sucursal &amp; Móvil</p>
+            <h1>MyAcademy (Colmmena)</h1>
+            <p class="article-subtitle">
+                Plataforma integral y modular para la gestión de academias de actividad motriz y bienestar, con soporte nativo multi-sucursal, white-label dinámico y app móvil en React Native.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">React</span>
+                    <span class="tag">React Native (Expo)</span>
+                    <span class="tag">Multi-Tenant</span>
+                    <span class="tag">White-Label</span>
+                </div>
+                <div class="article-actions">
+                    <span class="private-badge">Repositorio privado · Demo bajo solicitud</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="article-section">
+            <h2>Plataforma Desacoplada en 3 Módulos</h2>
+            <p>
+                MyAcademy nació para digitalizar academias con múltiples sedes (como Del Valle y Lindavista) y escaló hacia una arquitectura multi-tenant capaz de operar distintas marcas desde una misma base de código.
+            </p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Permisos por Rol (<code>role_permissions</code>)</h3>
+                    <p>Permite al superadministrador habilitar o bloquear paneles Web y pestañas móviles por rol (<code>owner</code>, <code>admin</code>, <code>teacher</code>, <code>student</code>).</p>
+                </div>
+                <div class="feature-item">
+                    <h3>White-Label (14 Tokens CSS)</h3>
+                    <p>Inyección dinámica de <code>theme_colors</code> por tenant (colores primarios, fondos, sidebar y botones) desde la consola Root.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Filtro Global de Sedes</h3>
+                    <p>Selector centralizado en el Navbar que sincroniza horarios, alumnos, clases muestra, escáner QR, nómina y analíticas vía <code>X-Tenant-Slug</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>Operación en Tiempo Real</h2>
+            <ul class="article-list">
+                <li><strong>Gestión Académica Completa:</strong> Catálogo de disciplinas, paquetes, membresías, calendario semanal de clases y control de asistencia por código QR.</li>
+                <li><strong>Aislamiento Multi-Tenant:</strong> Filtrado estricto en endpoints globales (<code>resolve_tenant_filter</code>) para evitar cruces de datos entre academias incluso durante auditorías de Root.</li>
+                <li><strong>App Móvil Expo SDK 58:</strong> Experiencia nativa para alumnos y profesores sincronizada con la API en FastAPI.</li>
+            </ul>
+        </section>
+
+        <div class="story-nav-footer">
+            <a href="checkpoint.html" class="back-link">← Anterior: 06 · Digital Check-In</a>
+            <a href="wepay.html" class="back-link">Siguiente: 08 · WePay →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

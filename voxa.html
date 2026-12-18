@@ -1,174 +1,143 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VOXA - Reporte Técnico | Mi Portafolio</title>
-    <link rel="stylesheet" href="css/voxa.css">
-
+    <title>VOXA — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
 </head>
+
 <body>
 
-    <nav>
-        <a href="index.html" class="back-link">
-            ← Volver al Portafolio
-        </a>
-    </nav>
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 09</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
 
-    <div class="container">
-        <header>
-            <h1>Plataforma VOXA</h1>
-            <p class="subtitle">Ecosistema web de escala empresarial con gestión de suscripciones para negocios y proveedores, impulsado por endpoints asíncronos y un diseño UI/UX responsivo.</p>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">09 · Marketplace P2P</p>
+            <h1>VOXA</h1>
+            <p class="article-subtitle">
+                Plataforma P2P y B2B/B2C de compra y venta de productos y servicios con gestión de suscripciones, endpoints asíncronos en FastAPI e interfaz responsiva en React.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">React</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Async Python</span>
+                    <span class="tag">SaaS</span>
+                </div>
+            </div>
         </header>
 
-        <!-- Sección 1: Visión General -->
-        <section class="section">
-            <h2>Arquitectura del Sistema B2B / B2C</h2>
-            <p>VOXA fue desarrollada para resolver la complejidad en la administración de roles y niveles de acceso comerciales. La plataforma orquesta diferentes flujos de experiencia de usuario basándose en los niveles de suscripción de los proveedores y las necesidades de los negocios registrados.</p>
-            
-            <div class="tech-stack">
-                <span class="tech-tag">Full-Stack</span>
-                <span class="tech-tag violet">FastAPI</span>
-                <span class="tech-tag violet">Python</span>
-                <span class="tech-tag">UX/UI Responsivo</span>
-                <span class="tech-tag">Arquitectura SaaS</span>
-            </div>
+        <section class="article-section">
+            <h2>Arquitectura B2B / B2C y P2P</h2>
+            <p>
+                VOXA fue diseñada para resolver la administración de roles, conexiones comerciales y niveles de acceso entre proveedores, negocios y usuarios finales. La arquitectura separa completamente el frontend en React de una API REST asíncrona respaldada por PostgreSQL.
+            </p>
         </section>
 
-        <!-- Sección 2: Frontend y Responsividad -->
-        <section class="section">
-            <h2>Interfaz de Usuario Dinámica</h2>
-            <p>El reto principal en el frontend fue manejar una gran densidad de información sin comprometer la usabilidad. Para ello, se implementó un sistema de menús laterales (sidebar) responsivos y parámetros de <em>layout</em> dinámicos que se adaptan en tiempo real a la resolución del dispositivo y al rol de la cuenta activa.</p>
-            
+        <section class="article-section">
+            <h2>Interfaz Dinámica por Rol</h2>
+            <p>
+                Para manejar alta densidad de publicaciones y conexiones sin perder claridad, se diseñó un sistema de navegación lateral adaptativo y vistas renderizadas condicionalmente según el nivel de suscripción y las cuotas activas de cada cuenta.
+            </p>
             <div class="feature-grid">
                 <div class="feature-item">
-                    <h3>Sidebar Menus Adaptativos</h3>
-                    <p>Navegación colapsable y paramétrica que rutea hacia los paneles de control específicos de cada tipo de cuenta.</p>
+                    <h3>Sidebar Adaptativo</h3>
+                    <p>Navegación colapsable y paramétrica que enruta hacia los módulos habilitados para cada perfil.</p>
                 </div>
                 <div class="feature-item">
                     <h3>Gestión de Suscripciones</h3>
-                    <p>Vistas renderizadas condicionalmente para mostrar privilegios, cuotas y características por tier de proveedor.</p>
+                    <p>Control de privilegios, cuotas de publicación y características por nivel de proveedor.</p>
                 </div>
             </div>
-
             <div class="image-showcase">
-                <!-- Captura de la interfaz de VOXA (Ej. Panel de control o el sidebar responsivo) -->
                 <img src="assets/proyectos/voxa/principal_voxa.png" alt="Dashboard e Interfaz Responsiva de VOXA">
-                <div class="image-caption">Panel administrativo de VOXA mostrando la adaptación del sidebar y componentes modulares.</div>
+                <div class="image-caption">Panel principal de VOXA mostrando navegación lateral y componentes modulares.</div>
             </div>
         </section>
 
-        <!-- Sección 3: Backend Asíncrono con FastAPI -->
-        <section class="section">
-            <h2>Endpoints Asíncronos de Alto Rendimiento</h2>
-            <p>En el corazón de la plataforma se encuentra un backend robusto diseñado en Python. Para asegurar una carga rápida y el manejo concurrente de múltiples usuarios y proveedores, se sustituyó el modelo tradicional sincrónico por rutas <strong>asíncronas</strong> operadas mediante <strong>FastAPI</strong>.</p>
-            
-            <div class="code-block">
-                @app.get("/api/v1/vendors/{vendor_id}/subscription", response_model=SubscriptionTier)
-                async def get_vendor_tier(vendor_id: int, db: Session = Depends(get_db)):
-                    # Lógica asíncrona para resolución de tiers sin bloquear el event loop
-                    tier_data = await subscription_service.resolve_tier_access(vendor_id, db)
-                    return tier_data
-            </div>
-
-            <p>Este enfoque permite que validaciones pesadas (como la verificación de cuotas, accesos a base de datos y cruce de permisos de suscripción) se resuelvan de manera simultánea, entregando tiempos de respuesta ultrabajos a la interfaz web.</p>
+        <section class="article-section">
+            <h2>Endpoints Asíncronos con FastAPI</h2>
+            <p>
+                Para soportar concurrencia elevada sin bloquear el <em>event loop</em>, las rutas críticas de verificación de cuotas, cruce de permisos y resolución de suscripciones operan de forma asíncrona sobre FastAPI.
+            </p>
+            <div class="code-block">@app.get("/api/v1/vendors/{vendor_id}/subscription", response_model=SubscriptionTier)
+async def get_vendor_tier(vendor_id: int, db: Session = Depends(get_db)):
+    tier_data = await subscription_service.resolve_tier_access(vendor_id, db)
+    return tier_data</div>
         </section>
 
-        <!-- ==========================================
-        SECCIÓN DE GALERÍA (Miniaturas)
-        ========================================== -->
-        <section class="section" id="galeria-voxa">
+        <section class="article-section" id="galeria-voxa">
             <h2>Galería del Sistema en Acción</h2>
-            <p>Haz clic en cualquier imagen para expandirla.</p>
-
+            <p class="muted">Haz clic en cualquier captura para ampliarla.</p>
             <div class="gallery-grid">
-                <!-- Reemplaza los src con las rutas de tus capturas -->
-                <img src="assets/proyectos/voxa/conexion.png" alt="Conexiones entre empresas" class="gallery-thumb"
-                    onclick="openLightbox(0)">
-                <img src="assets/proyectos/voxa/nueva_publicacion.png" alt="Nueva publicación" class="gallery-thumb"
-                    onclick="openLightbox(1)">
-                <img src="assets/proyectos/voxa/publicaciones.png" alt="Publicaciones" class="gallery-thumb"
-                    onclick="openLightbox(2)">
-                <!-- <img src="assets/proyectos/sistema-4.png" alt="Base de Datos" class="gallery-thumb"
-                    onclick="openLightbox(3)"> -->
+                <img src="assets/proyectos/voxa/conexion.png" alt="Conexiones entre empresas y usuarios" class="gallery-thumb">
+                <img src="assets/proyectos/voxa/nueva_publicacion.png" alt="Creación de nueva publicación" class="gallery-thumb">
+                <img src="assets/proyectos/voxa/publicaciones.png" alt="Feed de publicaciones en VOXA" class="gallery-thumb">
             </div>
         </section>
 
-        <!-- ==========================================
-        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
-        ========================================== -->
-        <div id="lightbox-modal" class="lightbox">
-            <span class="close-btn" onclick="closeLightbox()">&times;</span>
-            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
-
-            <div class="lightbox-content">
-                <img id="lightbox-img" src="" alt="Imagen expandida">
-                <div id="lightbox-caption"></div>
-            </div>
-
-            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        <div class="story-nav-footer">
+            <a href="wepay.html" class="back-link">← Anterior: 08 · WePay</a>
+            <a href="fullmoon.html" class="back-link">Siguiente: 10 · FullMoon →</a>
         </div>
+    </main>
 
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
     </div>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
 
-
-    
-    <script>
-        let currentIndex = 0;
-        const thumbnails = document.querySelectorAll('.gallery-thumb');
-        const lightbox = document.getElementById('lightbox-modal');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-
-        // Abre el modal en la imagen seleccionada
-        function openLightbox(index) {
-            currentIndex = index;
-            lightbox.style.display = 'flex';
-            updateLightboxContent();
-        }
-
-        // Cierra el modal
-        function closeLightbox() {
-            lightbox.style.display = 'none';
-        }
-
-        // Cambia a la imagen anterior o siguiente
-        function changeImage(step) {
-            currentIndex += step;
-
-            // Ciclo infinito (si llega al final, vuelve al inicio)
-            if (currentIndex >= thumbnails.length) {
-                currentIndex = 0;
-            } else if (currentIndex < 0) {
-                currentIndex = thumbnails.length - 1;
-            }
-            updateLightboxContent();
-        }
-
-        // Actualiza la imagen y el texto en el modal
-        function updateLightboxContent() {
-            lightboxImg.src = thumbnails[currentIndex].src;
-            lightboxCaption.innerText = thumbnails[currentIndex].alt;
-        }
-
-        // Cierra el modal si se hace clic fuera de la imagen
-        lightbox.addEventListener('click', function (e) {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        // Soporte para usar las flechas del teclado
-        document.addEventListener('keydown', function (e) {
-            if (lightbox.style.display === 'flex') {
-                if (e.key === 'ArrowRight') changeImage(1);
-                if (e.key === 'ArrowLeft') changeImage(-1);
-                if (e.key === 'Escape') closeLightbox();
-            }
-        });
-    </script>
-
+    <script src="js/main.js"></script>
 </body>
 
 </html>

@@ -1,169 +1,148 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desire - Reporte Técnico | Mi Portafolio</title>
-    <link rel="stylesheet" href="css/desire.css">
+    <title>Desire — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
 </head>
+
 <body>
 
-    <nav>
-        <a href="index.html" class="back-link">
-            ← Volver al Portafolio
-        </a>
-    </nav>
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 01</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
 
-    <div class="container">
-        <header>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">01 · IA Generativa &amp; Gestos</p>
             <h1>Desire</h1>
-            <p class="subtitle">Ecosistema inteligente para la generación automática de presentaciones y control interactivo mediante visión computacional y procesamiento de lenguaje natural.</p>
+            <p class="article-subtitle">
+                Ecosistema inteligente para la generación automática de presentaciones PowerPoint en tiempo real y control interactivo mediante gestos de la mano y lenguaje natural.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">NLP</span>
+                    <span class="tag">Generative AI</span>
+                    <span class="tag">MediaPipe</span>
+                    <span class="tag">OpenCV</span>
+                </div>
+                <div class="article-actions">
+                    <a href="https://github.com/jdaguila150/desire" target="_blank" rel="noopener noreferrer" class="pill-btn">Repo Desire ↗</a>
+                    <a href="https://github.com/jdaguila150/desire_V2" target="_blank" rel="noopener noreferrer" class="pill-btn">Desire V2 ↗</a>
+                </div>
+            </div>
         </header>
 
-        <!-- Sección 1: Visión General -->
-        <section class="section">
+        <section class="article-section">
             <h2>El Concepto del Proyecto</h2>
-            <p>Desire nace de la necesidad de modernizar la forma en que creamos y exponemos información. El sistema elimina dos grandes fricciones: el tiempo invertido en diseñar diapositivas desde cero y la dependencia de hardware externo (como los <em>clickers</em> o ratones) durante la exposición.</p>
-            
-            <p>Combina dos pipelines de Inteligencia Artificial avanzados: uno generativo para estructurar el contenido y uno de visión por computadora para la interacción humano-máquina.</p>
-            
-            <div class="tech-stack">
-                <span class="tech-tag cyan">Python</span>
-                <span class="tech-tag cyan">OpenCV</span>
-                <span class="tech-tag cyan">MediaPipe</span>
-                <span class="tech-tag">IA Generativa</span>
-                <span class="tech-tag">NLP (Lenguaje Natural)</span>
-            </div>
+            <p>
+                Desire nace de la necesidad de modernizar la forma en que creamos y exponemos información. El sistema elimina dos grandes fricciones: el tiempo invertido en diseñar diapositivas desde cero y la dependencia de hardware externo (como <em>clickers</em> o ratones) durante una presentación.
+            </p>
+            <p>
+                Combina dos pipelines de Inteligencia Artificial: uno generativo para estructurar el contenido en PowerPoint y otro de reconocimiento de gestos en tiempo real para la interacción humano-máquina sin contacto.
+            </p>
         </section>
 
-        <!-- Sección 2: Creación Automática mediante IA -->
-        <section class="section">
+        <section class="article-section">
             <h2>Pipeline 1: Generación de Presentaciones (NLP)</h2>
-            <p>El módulo de creación automática permite al usuario ingresar un <em>prompt</em> en lenguaje natural describiendo el tema de su exposición. Utilizando modelos de procesamiento de lenguaje, Desire interpreta la solicitud, investiga los puntos clave y estructura automáticamente una presentación lógica y coherente.</p>
-            
-            <div class="code-block">
-                // Flujo de Generación Automática:
-                1. Entrada de texto: "Haz una presentación sobre Computación Cuántica"
-                2. NLP Engine: Extracción de entidades y jerarquización de temas.
-                3. Renderizado: Creación automática de diapositivas con formato predefinido.
-            </div>
-
+            <p>
+                El módulo de creación automática permite ingresar un <em>prompt</em> en lenguaje natural describiendo el tema de la exposición. Utilizando procesamiento de lenguaje natural e IA generativa, Desire interpreta la solicitud, extrae puntos clave y estructura automáticamente diapositivas listas para presentar.
+            </p>
+            <div class="code-block">// Flujo de Generación Automática:
+1. Entrada de texto / voz: "Haz una presentación sobre Computación Cuántica"
+2. Motor NLP: Extracción de entidades y jerarquización de temas
+3. Renderizado: Generación automática de diapositivas con formato estructurado</div>
             <div class="image-showcase">
-                <!-- Reemplaza con una captura de la interfaz donde se ingresa el texto o el resultado final -->
                 <img src="assets/proyectos/desire/pipeline_desire.png" alt="Interfaz de Generación por NLP">
                 <div class="image-caption">Módulo de generación de diapositivas a partir de instrucciones en lenguaje natural.</div>
             </div>
         </section>
 
-        <!-- Sección 3: Control por Gestos -->
-        <section class="section">
-            <h2>Pipeline 2: Control por Visión Computacional</h2>
-            <p>Para la exposición, Desire reemplaza los dispositivos físicos utilizando la webcam del usuario. Implementando <strong>OpenCV</strong> para la captura de video y <strong>MediaPipe</strong> para el tracking esquelético de las manos, el sistema mapea gestos físicos a comandos del teclado virtual.</p>
-            
-            <p>El algoritmo calcula la posición relativa de los <em>landmarks</em> de los dedos en tiempo real. Por ejemplo, un deslizamiento de la mano hacia la derecha se traduce instantáneamente en una señal de "Siguiente Diapositiva", logrando una interacción fluida y sin latencia perceptible.</p>
-            
+        <section class="article-section">
+            <h2>Pipeline 2: Control por Gestos en Tiempo Real</h2>
+            <p>
+                Para la exposición, Desire reemplaza los controles físicos usando la cámara del equipo. Con <strong>OpenCV</strong> para la captura de video y <strong>MediaPipe</strong> para el seguimiento esquelético de las manos, el sistema mapea gestos físicos directamente a comandos de navegación.
+            </p>
+            <p>
+                El algoritmo calcula la posición relativa de los <em>landmarks</em> de los dedos en cada cuadro. Un deslizamiento de la mano hacia la derecha o izquierda se traduce instantáneamente en avanzar o retroceder diapositivas con latencia mínima.
+            </p>
             <div class="image-showcase">
-                <!-- IDEAL: Pon aquí un GIF de ti moviendo la mano y la diapositiva cambiando -->
                 <img src="assets/proyectos/desire/gestos_navegacion.png" alt="Demostración de Reconocimiento de Gestos">
                 <div class="image-caption">Tracking esquelético en tiempo real mapeando gestos de la mano a comandos de presentación.</div>
             </div>
         </section>
 
-        <!-- ==========================================
-        SECCIÓN DE GALERÍA (Miniaturas)
-        ========================================== -->
-        <section class="section" id="galeria-desire">
+        <section class="article-section" id="galeria-desire">
             <h2>Galería del Sistema en Acción</h2>
-            <p>Haz clic en cualquier imagen para expandirla.</p>
-
+            <p class="muted">Haz clic en cualquier captura para abrir el visor ampliado.</p>
             <div class="gallery-grid">
-                <!-- Reemplaza los src con las rutas de tus capturas -->
-                <img src="assets/proyectos/desire/desire_inicio.png" alt="Vista del sistema iniciando" class="gallery-thumb"
-                    onclick="openLightbox(0)">
-                <img src="assets/proyectos/desire/hilo_audio.png" alt="Funcionamiento del hilo de audio" class="gallery-thumb"
-                    onclick="openLightbox(1)">
-                <img src="assets/proyectos/desire/ejemplo_presentacion_1.png" alt="Ejemplo de diapositiva" class="gallery-thumb"
-                    onclick="openLightbox(2)">
-                <img src="assets/proyectos/desire/ejemplo_presentacion_2.png" alt="Ejemplo de diapositiva" class="gallery-thumb"
-                    onclick="openLightbox(3)">
+                <img src="assets/proyectos/desire/desire_inicio.png" alt="Vista del sistema iniciando" class="gallery-thumb">
+                <img src="assets/proyectos/desire/hilo_audio.png" alt="Funcionamiento del hilo de audio" class="gallery-thumb">
+                <img src="assets/proyectos/desire/ejemplo_presentacion_1.png" alt="Ejemplo de diapositiva generada 1" class="gallery-thumb">
+                <img src="assets/proyectos/desire/ejemplo_presentacion_2.png" alt="Ejemplo de diapositiva generada 2" class="gallery-thumb">
             </div>
         </section>
 
-        <!-- ==========================================
-        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
-        ========================================== -->
-        <div id="lightbox-modal" class="lightbox">
-            <span class="close-btn" onclick="closeLightbox()">&times;</span>
-            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
-
-            <div class="lightbox-content">
-                <img id="lightbox-img" src="" alt="Imagen expandida">
-                <div id="lightbox-caption"></div>
-            </div>
-
-            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        <div class="story-nav-footer">
+            <a href="index.html#proyectos" class="back-link">← Todos los proyectos</a>
+            <a href="cataratas.html" class="back-link">Siguiente: 02 · Triaje de Cataratas →</a>
         </div>
+    </main>
 
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
     </div>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
 
-
-    
-    <script>
-        let currentIndex = 0;
-        const thumbnails = document.querySelectorAll('.gallery-thumb');
-        const lightbox = document.getElementById('lightbox-modal');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-
-        // Abre el modal en la imagen seleccionada
-        function openLightbox(index) {
-            currentIndex = index;
-            lightbox.style.display = 'flex';
-            updateLightboxContent();
-        }
-
-        // Cierra el modal
-        function closeLightbox() {
-            lightbox.style.display = 'none';
-        }
-
-        // Cambia a la imagen anterior o siguiente
-        function changeImage(step) {
-            currentIndex += step;
-
-            // Ciclo infinito (si llega al final, vuelve al inicio)
-            if (currentIndex >= thumbnails.length) {
-                currentIndex = 0;
-            } else if (currentIndex < 0) {
-                currentIndex = thumbnails.length - 1;
-            }
-            updateLightboxContent();
-        }
-
-        // Actualiza la imagen y el texto en el modal
-        function updateLightboxContent() {
-            lightboxImg.src = thumbnails[currentIndex].src;
-            lightboxCaption.innerText = thumbnails[currentIndex].alt;
-        }
-
-        // Cierra el modal si se hace clic fuera de la imagen
-        lightbox.addEventListener('click', function (e) {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        // Soporte para usar las flechas del teclado
-        document.addEventListener('keydown', function (e) {
-            if (lightbox.style.display === 'flex') {
-                if (e.key === 'ArrowRight') changeImage(1);
-                if (e.key === 'ArrowLeft') changeImage(-1);
-                if (e.key === 'Escape') closeLightbox();
-            }
-        });
-    </script>
-
+    <script src="js/main.js"></script>
 </body>
 
 </html>

@@ -1,71 +1,99 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORO (Cerebro v7) - Reporte Técnico | Mi Portafolio</title>
-    <link rel="stylesheet" href="css/oro.css">
+    <title>ORO Trading Bot — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
 </head>
+
 <body>
 
-    <nav>
-        <a href="index.html" class="back-link">
-            ← Volver al Portafolio
-        </a>
-    </nav>
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 03</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
 
-    <div class="container">
-        <header>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">03 · RL &amp; Algoritmos Híbridos</p>
             <h1>Sistema ORO (Cerebro v7)</h1>
-            <p class="subtitle">Motor de trading algorítmico y backtesting cuantitativo especializado en el mercado del Oro, impulsado por entornos de simulación Gymnasium.</p>
+            <p class="article-subtitle">
+                Motor de trading algorítmico y backtesting cuantitativo especializado en el mercado del Oro (XAU/USD), impulsado por algoritmos genéticos híbridos, redes neuronales y entornos Gymnasium.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Gymnasium</span>
+                    <span class="tag">Redes Neuronales</span>
+                    <span class="tag">Algoritmos Genéticos</span>
+                    <span class="tag">Backtesting</span>
+                </div>
+            </div>
         </header>
 
-        <!-- Sección 1: Visión General -->
-        <section class="section">
+        <section class="article-section">
             <h2>El Algoritmo y el Mercado</h2>
-            <p>El proyecto ORO es un sistema automatizado de tecnología financiera diseñado para analizar, evaluar y ejecutar estrategias de trading en mercados de alta volatilidad y liquidez, centrado específicamente en el Oro.</p>
-            <p>En su núcleo opera la arquitectura <strong>Cerebro v7</strong>, un motor lógico capaz de procesar años de datos históricos de velas japonesas (OHLCV) para identificar patrones de entrada y salida con una estricta gestión de riesgo paramétrica.</p>
-            
-            <div class="tech-stack">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Gymnasium</span>
-                <span class="tech-tag">Algorithmic Trading</span>
-                <span class="tech-tag">Data Science</span>
-                <span class="tech-tag">Backtesting</span>
-            </div>
+            <p>
+                El proyecto ORO es un sistema automatizado diseñado para analizar, evaluar y ejecutar estrategias de trading en mercados de alta volatilidad y liquidez, centrado específicamente en el oro (XAU/USD).
+            </p>
+            <p>
+                En su núcleo opera la arquitectura <strong>Cerebro v7</strong>, un motor lógico capaz de procesar decenas de miles de velas históricas (OHLCV en marcos de 15 minutos) para identificar patrones de entrada y salida bajo gestión estricta de riesgo paramétrico.
+            </p>
         </section>
 
-        <!-- Sección 2: Simulación y Entrenamiento con Gymnasium -->
-        <section class="section">
-            <h2>Entornos de Simulación Avanzados</h2>
-            <p>Para garantizar que las estrategias de trading del Cerebro v7 sean robustas antes de arriesgar capital, el sistema integra <strong>Gymnasium</strong> de OpenAI. Esto permite encapsular la lógica del mercado en un entorno de simulación estándar (Environment).</p>
-            
-            <p>El algoritmo interactúa con series temporales financieras como si fuera un agente, lo que facilita no solo el <em>backtesting</em> tradicional, sino que sienta las bases estructurales para la optimización mediante algoritmos genéticos o aprendizaje por refuerzo continuo.</p>
-            
-            <div class="code-block">
-                # Inicialización del entorno de simulación del mercado
-                env = GoldMarketEnv(historical_data, window_size=60)
-                state = env.reset()
-                
-                # Ejecución de la estrategia Cerebro v7
-                while not done:
-                    action = cerebro_v7.predict(state)
-                    state, reward, done, info = env.step(action)
-            </div>
+        <section class="article-section">
+            <h2>Simulación y Entrenamiento con Gymnasium</h2>
+            <p>
+                Para validar la robustez de cada estrategia antes de exponer capital real, el sistema encapsula la dinámica del mercado dentro de un entorno compatible con <strong>Gymnasium</strong>. El agente interactúa con series temporales financieras paso a paso, permitiendo optimización evolutiva y pruebas walk-forward sin sesgo de futuro.
+            </p>
+            <div class="code-block"># Inicialización del entorno de simulación del mercado
+env = GoldMarketEnv(historical_data, window_size=60)
+state = env.reset()
 
+# Ejecución de la estrategia Cerebro v7
+while not done:
+    action = cerebro_v7.predict(state)
+    state, reward, done, info = env.step(action)</div>
             <div class="image-showcase">
-                <!-- Ideal: Gráfico de velas (candlesticks) con indicadores superpuestos o arquitectura del entorno -->
                 <img src="assets/proyectos/oro/bactester_grafica.png" alt="Gráfico de Análisis de Mercado">
-                <div class="image-caption">Visualización del procesamiento de datos históricos e indicadores técnicos calculados por Cerebro v7.</div>
+                <div class="image-caption">Visualización de datos históricos, señales e indicadores evaluados por Cerebro v7.</div>
             </div>
         </section>
 
-        <!-- Sección 3: Resultados de Backtesting -->
-        <section class="section">
-            <h2>Métricas Cuantitativas y Backtesting</h2>
-            <p>El desempeño de un sistema algorítmico se mide por su capacidad de mantener una curva de capital (Equity Curve) estable controlando el riesgo de ruina. A través del procesamiento de la base de datos histórica, el Cerebro v7 arrojó métricas críticas para la toma de decisiones financieras.</p>
-            
-            <!-- Ejemplo de Métricas: Puedes ajustar los números a los reales de tu bot -->
+        <section class="article-section">
+            <h2>Métricas Cuantitativas y Walk-Forward</h2>
+            <p>
+                La estabilidad de un sistema cuantitativo se evalúa por su curva de capital (<em>Equity Curve</em>) frente al drawdown máximo en periodos fuera de muestra. Las pruebas abarcaron ventanas de hasta 50,000 velas en temporalidad de 15 minutos.
+            </p>
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-value">Cerebro v7</div>
@@ -76,115 +104,56 @@
                     <div class="metric-label">Activo Objetivo</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value">Histórico</div>
-                    <div class="metric-label">Dataset Procesado</div>
+                    <div class="metric-value">50,000</div>
+                    <div class="metric-label">Velas 15M Evaluadas</div>
                 </div>
             </div>
-
             <div class="image-showcase">
-                <!-- Ideal: Una captura de tu consola mostrando los logs de beneficios/pérdidas o la curva de equity (ganancias) generada -->
-                <img src="assets/proyectos/oro/walk-forward_grafica.png" alt="Curva de Capital y Resultados de Backtesting">
-                <div class="image-caption">Resultados de simulación: Crecimiento de capital vs. Drawdown máximo (riesgo) durante el periodo de prueba.</div>
+                <img src="assets/proyectos/oro/walk-forward_grafica.png" alt="Curva de Capital y Resultados Walk-Forward">
+                <div class="image-caption">Validación Walk-Forward: crecimiento de capital y control de drawdown en periodo de prueba.</div>
             </div>
         </section>
 
-
-
-        <!-- ==========================================
-        SECCIÓN DE GALERÍA (Miniaturas)
-        ========================================== -->
-        <section class="section" id="galeria-oro">
+        <section class="article-section" id="galeria-oro">
             <h2>Galería del Sistema en Acción</h2>
-            <p>Haz clic en cualquier imagen para expandirla.</p>
-
+            <p class="muted">Haz clic en cualquier gráfica o reporte para ampliarlo.</p>
             <div class="gallery-grid">
-                <!-- Reemplaza los src con las rutas de tus capturas -->
-                <img src="assets/proyectos/oro/bactester_grafica.png" alt="Gráfica de resultados ultimas 50000 velas de 15M" class="gallery-thumb"
-                    onclick="openLightbox(0)">
-                <img src="assets/proyectos/oro/backtester_metrico.png" alt="Métricas conseguidas de las ultimas 50000 velas" class="gallery-thumb"
-                    onclick="openLightbox(1)">
-                <img src="assets/proyectos/oro/walk-forward_grafica.png" alt="Gráfica de resultados ultimas 50000 velas de 15M" class="gallery-thumb"
-                    onclick="openLightbox(2)">
-                <img src="assets/proyectos/oro/walk-forward_metrica.png" alt="Métricas conseguidas de las últimas 5000 velas de 15M" class="gallery-thumb"
-                    onclick="openLightbox(3)">
+                <img src="assets/proyectos/oro/bactester_grafica.png" alt="Gráfica de resultados en 50,000 velas de 15M" class="gallery-thumb">
+                <img src="assets/proyectos/oro/backtester_metrico.png" alt="Métricas de backtesting en 50,000 velas" class="gallery-thumb">
+                <img src="assets/proyectos/oro/walk-forward_grafica.png" alt="Gráfica Walk-Forward en 15M" class="gallery-thumb">
+                <img src="assets/proyectos/oro/walk-forward_metrica.png" alt="Métricas Walk-Forward en últimas 5,000 velas" class="gallery-thumb">
             </div>
         </section>
 
-        <!-- ==========================================
-        ESTRUCTURA DEL MODAL (El fondo oscuro que se abre)
-        ========================================== -->
-        <div id="lightbox-modal" class="lightbox">
-            <span class="close-btn" onclick="closeLightbox()">&times;</span>
-            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
-
-            <div class="lightbox-content">
-                <img id="lightbox-img" src="" alt="Imagen expandida">
-                <div id="lightbox-caption"></div>
-            </div>
-
-            <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+        <div class="story-nav-footer">
+            <a href="cataratas.html" class="back-link">← Anterior: 02 · Triaje de Cataratas</a>
+            <a href="ecobici.html" class="back-link">Siguiente: 04 · Ecobici Balance →</a>
         </div>
+    </main>
 
+    <div id="lightbox-modal" class="lightbox">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Imagen expandida">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">&#10095;</button>
     </div>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
 
-
-    
-    <script>
-        let currentIndex = 0;
-        const thumbnails = document.querySelectorAll('.gallery-thumb');
-        const lightbox = document.getElementById('lightbox-modal');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-
-        // Abre el modal en la imagen seleccionada
-        function openLightbox(index) {
-            currentIndex = index;
-            lightbox.style.display = 'flex';
-            updateLightboxContent();
-        }
-
-        // Cierra el modal
-        function closeLightbox() {
-            lightbox.style.display = 'none';
-        }
-
-        // Cambia a la imagen anterior o siguiente
-        function changeImage(step) {
-            currentIndex += step;
-
-            // Ciclo infinito (si llega al final, vuelve al inicio)
-            if (currentIndex >= thumbnails.length) {
-                currentIndex = 0;
-            } else if (currentIndex < 0) {
-                currentIndex = thumbnails.length - 1;
-            }
-            updateLightboxContent();
-        }
-
-        // Actualiza la imagen y el texto en el modal
-        function updateLightboxContent() {
-            lightboxImg.src = thumbnails[currentIndex].src;
-            lightboxCaption.innerText = thumbnails[currentIndex].alt;
-        }
-
-        // Cierra el modal si se hace clic fuera de la imagen
-        lightbox.addEventListener('click', function (e) {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        // Soporte para usar las flechas del teclado
-        document.addEventListener('keydown', function (e) {
-            if (lightbox.style.display === 'flex') {
-                if (e.key === 'ArrowRight') changeImage(1);
-                if (e.key === 'ArrowLeft') changeImage(-1);
-                if (e.key === 'Escape') closeLightbox();
-            }
-        });
-    </script>
-
+    <script src="js/main.js"></script>
 </body>
 
 </html>

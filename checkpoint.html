@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Check-In — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
+</head>
+
+<body>
+
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 06</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">06 · SaaS Multi-Tenant</p>
+            <h1>Digital Check-In</h1>
+            <p class="article-subtitle">
+                Plataforma multi-tenant de control de asistencia laboral con backend en FastAPI y PostgreSQL, panel administrativo en React + Vite y aplicación móvil en Expo / React Native.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">React + Vite</span>
+                    <span class="tag">Expo / React Native</span>
+                    <span class="tag">Docker &amp; Caddy</span>
+                </div>
+                <div class="article-actions">
+                    <span class="private-badge">Repositorio privado · Demo bajo solicitud</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="article-section">
+            <h2>Arquitectura Multi-Tenant y Despliegue</h2>
+            <p>
+                Digital Check-In permite a múltiples organizaciones gestionar registros de entrada y salida de colaboradores desde una misma infraestructura aislada por empresa (<em>multi-tenant</em>), con roles diferenciados para Root, Administradores y Empleados.
+            </p>
+            <ul class="article-list">
+                <li><strong>Backend &amp; Seguridad:</strong> API REST en FastAPI + PostgreSQL con autenticación JWT y aislamiento estricto por organización.</li>
+                <li><strong>Web Admin &amp; Root Console:</strong> Panel construido en React + Vite servido detrás de Nginx para administrar empresas, usuarios y reportes.</li>
+                <li><strong>App Móvil:</strong> Cliente multiplataforma en Expo / React Native para que los colaboradores registren su asistencia desde el teléfono.</li>
+                <li><strong>Infraestructura Lista para Producción:</strong> Contenerización completa con Docker Compose, proxy inverso con Caddyfile y configuración para EC2 y AWS Amplify.</li>
+            </ul>
+            <div class="code-block">checkpoint/
+├── backend/                # FastAPI + PostgreSQL + JWT
+├── web/                    # React + Vite + Nginx
+├── mobile/                 # Expo / React Native
+├── tests/                  # Suite de pruebas automatizadas
+├── docker-compose.yml      # Entorno local y nube
+├── docker-compose.ec2.yml  # Despliegue productivo EC2
+└── Caddyfile               # HTTPS automático y reverse proxy</div>
+        </section>
+
+        <div class="story-nav-footer">
+            <a href="pdi-lab.html" class="back-link">← Anterior: 05 · PDI Lab</a>
+            <a href="myacademy.html" class="back-link">Siguiente: 07 · MyAcademy →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

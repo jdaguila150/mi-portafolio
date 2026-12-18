@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecobici Balance — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
+</head>
+
+<body>
+
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 04</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">04 · Predicción &amp; Movilidad Urbana</p>
+            <h1>Ecobici Balance</h1>
+            <p class="article-subtitle">
+                Sistema inteligente de predicción de demanda y balanceo de estaciones de bicicletas compartidas mediante LightGBM, motor de incentivos, dashboard administrativo y app móvil.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">LightGBM</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Admin Dashboard</span>
+                    <span class="tag">Mobile App</span>
+                </div>
+                <div class="article-actions">
+                    <span class="private-badge">Repositorio privado · Demo bajo solicitud</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="article-section">
+            <h2>El Reto del Balanceo en Movilidad Urbana</h2>
+            <p>
+                En sistemas de bicicletas públicas como Ecobici, las estaciones tienden a vaciarse o saturarse en horas pico según la zona y el flujo laboral. Mover unidades únicamente con camiones de redistribución es costoso y lento.
+            </p>
+            <p>
+                Ecobici Balance ataca el problema combinando predicción de capacidad con incentivos dinámicos para los propios usuarios, conectando un modelo de Machine Learning con un panel operativo y una aplicación móvil.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>Arquitectura del Sistema</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Modelo Predictivo (LightGBM)</h3>
+                    <p>Modelo serializado (<code>lgbm_capacity_v1.pkl</code>) entrenado para anticipar niveles de ocupación y saturación por estación.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Motor de Incentivos</h3>
+                    <p>Módulo <code>reward_calculator.py</code> que calcula recompensas para usuarios que devuelvan o retiren bicicletas en estaciones críticas.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Backend &amp; Clientes</h3>
+                    <p>API modular con persistencia en base de datos, suite de pruebas con <code>pytest</code>, dashboard web de monitoreo y app móvil.</p>
+                </div>
+            </div>
+            <div class="code-block">ecobici-balance/
+├── backend/
+│   ├── app/ (api, core, models, schemas, services)
+│   ├── services/reward_calculator.py
+│   └── tests/
+├── models/lgbm_capacity_v1.pkl
+├── admin-dashboard/
+└── mobile-app/</div>
+        </section>
+
+        <div class="story-nav-footer">
+            <a href="oro.html" class="back-link">← Anterior: 03 · ORO Trading Bot</a>
+            <a href="pdi-lab.html" class="back-link">Siguiente: 05 · PDI Lab →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

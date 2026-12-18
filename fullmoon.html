@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FullMoon — Historia Técnica | Josué Aguila</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/project.css">
+</head>
+
+<body>
+
+    <div class="dateline-bar">
+        <div class="container dateline-inner">
+            <span>Historia Técnica · Proyecto 10</span>
+            <span>Josué Aguila · Ingeniero en IA</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">Josué Aguila.</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#carta">Carta</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="index.html#stack">Stack</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn">CV (PDF) ↓</a>
+                    <button type="button" id="theme-toggle" class="pill-btn" aria-label="Cambiar tema">☾ Dark</button>
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="back-bar">
+            <a href="index.html#proyectos" class="back-link">← Volver a Proyectos</a>
+        </div>
+
+        <header class="article-header">
+            <p class="article-kicker">10 · Gamificación &amp; Web</p>
+            <h1>FullMoon</h1>
+            <p class="article-subtitle">
+                Plataforma interactiva de aprendizaje, retos y árbol de habilidades técnicas construida con una API REST modular en FastAPI y frontend en React + Vite.
+            </p>
+            <div class="article-meta-row">
+                <div class="article-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">SQLAlchemy</span>
+                    <span class="tag">React</span>
+                    <span class="tag">Vite</span>
+                </div>
+                <div class="article-actions">
+                    <a href="https://github.com/jdaguila150/fullMoon-frontend" target="_blank" rel="noopener noreferrer" class="pill-btn">Frontend ↗</a>
+                    <a href="https://github.com/jdaguila150/fullMoon-backend" target="_blank" rel="noopener noreferrer" class="pill-btn">Backend ↗</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="article-section">
+            <h2>Arquitectura Modular de Aprendizaje</h2>
+            <p>
+                FullMoon combina rutas de aprendizaje estructuradas con retos prácticos y un modo Arena para medir el progreso de habilidades en tiempo real. El backend separa responsabilidades en routers especializados:
+            </p>
+            <ul class="article-list">
+                <li><strong><code>auth</code> &amp; <code>security</code>:</strong> Autenticación de usuarios y protección de rutas.</li>
+                <li><strong><code>modulos</code> &amp; <code>lessons</code>:</strong> Organización jerárquica de contenidos y lecciones interactivas.</li>
+                <li><strong><code>skills</code> &amp; <code>arena</code>:</strong> Árbol de habilidades alimentado desde semillas JSON (<code>seed_skills.py</code>, <code>seed_challenges.py</code>) y desafíos en vivo.</li>
+                <li><strong><code>admin</code>:</strong> Panel de administración para gestionar retos y usuarios.</li>
+            </ul>
+            <div class="code-block">app.include_router(auth.router)
+app.include_router(lessons.router)
+app.include_router(skills.router)
+app.include_router(admin.router)
+app.include_router(arena.router)
+app.include_router(modulos.router)</div>
+        </section>
+
+        <div class="story-nav-footer">
+            <a href="voxa.html" class="back-link">← Anterior: 09 · VOXA</a>
+            <a href="index.html#proyectos" class="back-link">Volver al inicio →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">Hecho con café y código · Josué Daniel Aguila Ortega (2026)</p>
+            <div class="footer-links">
+                <a href="https://github.com/jdaguila150" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/aguila-ortega-josu%C3%A9-daniel-150a2421a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:aguila.ortega.josue.daniel@gmail.com">Email</a>
+                <a href="Josue_Daniel_Aguila_Ortega_CV_Ingles.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
